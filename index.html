@@ -2401,8 +2401,6 @@
         videoEl.muted = true;
         videoEl.classList.add("active");
         videoEl.play().catch(() => {});
-        try { videoEl.pause(); } catch (_e) {}
-        videoEl.removeAttribute("src");
         safeRevokeUrl(activeCoverPhotoUrl);
         safeRevokeUrl(activeCoverVideoUrl);
         activeCoverPhotoUrl = null;
