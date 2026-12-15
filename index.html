@@ -1,0 +1,3339 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thaung Han Min899</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Black, White, Gray & Blue Design Tokens
+       ========================================================================= */
+    :root {
+      --paper: #ffffff;
+      --paper-2: #f1f5f9;
+      --ink: #090d16;
+      --ink-muted: #475569;
+      --terracotta: #2563eb;
+      --cobalt: #1d4ed8;
+
+      --bg: #070b14;
+      --bg-elevated: #0e1627;
+      --surface: rgba(15, 23, 42, 0.92);
+      --surface-2: rgba(23, 37, 68, 0.96);
+      --surface-hover: rgba(30, 52, 94, 0.98);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(59, 130, 246, 0.56);
+      --text: var(--paper);
+      --text-muted: #94a3b8;
+      --text-soft: #e2e8f0;
+      --accent: #3b82f6;
+      --accent-2: #1d4ed8;
+      --accent-3: #60a5fa;
+      --accent-warm: #93c5fd;
+      --danger: #e11d48;
+      --glow-primary: rgba(59, 130, 246, 0.52);
+      --glow-secondary: rgba(29, 78, 216, 0.52);
+      --glow-emerald: rgba(96, 165, 250, 0.48);
+      --glow-amber: rgba(147, 197, 253, 0.5);
+      --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.56);
+      --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.36);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --font-display: "Playfair Display", "Instrument Serif", "Noto Sans Myanmar", Georgia, serif;
+      --font-serif-alt: "Instrument Serif", "Playfair Display", "Noto Sans Myanmar", Georgia, serif;
+      --font-sans: "Inter", "Noto Sans Myanmar", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", "Noto Sans Myanmar", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: var(--paper);
+      --bg-elevated: var(--paper-2);
+      --surface: rgba(255, 255, 255, 0.96);
+      --surface-2: rgba(241, 245, 249, 0.98);
+      --surface-hover: rgba(226, 232, 240, 1);
+      --border: rgba(15, 23, 42, 0.14);
+      --border-strong: rgba(29, 78, 216, 0.48);
+      --text: var(--ink);
+      --text-muted: var(--ink-muted);
+      --text-soft: #1e293b;
+      --accent: #2563eb;
+      --accent-2: #1d4ed8;
+      --accent-3: #3b82f6;
+      --accent-warm: #1e40af;
+      --danger: #be123c;
+      --glow-primary: rgba(37, 99, 235, 0.36);
+      --glow-secondary: rgba(29, 78, 216, 0.36);
+      --glow-emerald: rgba(59, 130, 246, 0.34);
+      --glow-amber: rgba(30, 64, 175, 0.34);
+      --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.12);
+      --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    html[data-theme="light"] {
+      --bg: var(--paper);
+      --bg-elevated: var(--paper-2);
+      --surface: rgba(247, 244, 238, 0.95);
+      --surface-2: rgba(239, 234, 224, 0.98);
+      --surface-hover: rgba(231, 224, 212, 1);
+      --border: rgba(20, 19, 18, 0.14);
+      --border-strong: rgba(200, 75, 49, 0.46);
+      --text: var(--ink);
+      --text-muted: var(--ink-muted);
+      --text-soft: #292524;
+      --accent: var(--terracotta);
+      --accent-2: var(--cobalt);
+      --accent-3: #047857;
+      --accent-warm: #b45309;
+      --danger: #be123c;
+      --shadow-lg: 0 20px 44px rgba(20, 19, 18, 0.12);
+      --shadow-md: 0 8px 20px rgba(20, 19, 18, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 14% 5%, rgba(59, 130, 246, 0.14), transparent 36%),
+        radial-gradient(circle at 86% 9%, rgba(29, 78, 216, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 98%, rgba(148, 163, 184, 0.08), transparent 44%);
+      padding-bottom: 68px;
+    }
+
+    /* Owner mode visibility rules */
+    .owner-only {
+      display: none !important;
+    }
+    body.is-owner .owner-only {
+      display: block !important;
+    }
+    .owner-only-flex {
+      display: none !important;
+    }
+    body.is-owner .owner-only-flex {
+      display: flex !important;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px clamp(12px, 3vw, 26px) 32px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: clamp(16px, 3vw, 24px);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(14px);
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    .view-panel {
+      display: none;
+      margin-top: 18px;
+    }
+    .view-panel.active {
+      display: block;
+    }
+
+    /* =========================================================================
+       Shared Buttons & Ripple Effect
+       ========================================================================= */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+    }
+
+    .btn.success {
+      background: linear-gradient(135deg, #1d4ed8, #0f172a);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn.danger {
+      background: rgba(225, 29, 72, 0.14);
+      border-color: rgba(225, 29, 72, 0.42);
+      color: #fda4af;
+    }
+
+    html[data-theme="light"] .btn.danger {
+      color: #9f1239;
+    }
+
+    .ripple-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.34);
+      transform: scale(0);
+      animation: rippleAnim 0.58s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(2.8);
+        opacity: 0;
+      }
+    }
+
+    /* =========================================================================
+       Top Editorial Navigation Bar
+       ========================================================================= */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 8px 18px var(--glow-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.06rem, 2.2vw, 1.32rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 4px;
+      background: var(--bg-elevated);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      color: #ffffff;
+      box-shadow: 0 4px 14px var(--glow-primary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       TikTok-Inspired Hero Banner & Centered Overlapping PF Avatar
+       ========================================================================= */
+    .profile-hero-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: clamp(210px, 34vw, 310px);
+      background: #090e1a;
+      overflow: hidden;
+    }
+
+    .hero-motion-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transition: opacity 0.3s ease;
+    }
+
+    .hero-motion-bg.preset-cinematic {
+      background:
+        radial-gradient(circle at 22% 28%, rgba(59, 130, 246, 0.56), transparent 52%),
+        radial-gradient(circle at 78% 68%, rgba(29, 78, 216, 0.54), transparent 54%),
+        linear-gradient(130deg, #070b14, #172554, #0f172a);
+      background-size: 160% 160%;
+      animation: heroDrift 12s ease-in-out infinite alternate;
+    }
+
+    .hero-motion-bg.preset-aurora {
+      background:
+        radial-gradient(circle at 15% 75%, rgba(148, 163, 184, 0.38), transparent 50%),
+        radial-gradient(circle at 82% 25%, rgba(37, 99, 235, 0.56), transparent 55%),
+        linear-gradient(135deg, #070b14, #1e293b, #172554);
+      background-size: 170% 170%;
+      animation: heroDrift 14s ease-in-out infinite alternate;
+    }
+
+    .hero-motion-bg.preset-sunset {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(147, 197, 253, 0.44), transparent 52%),
+        radial-gradient(circle at 80% 70%, rgba(29, 78, 216, 0.58), transparent 54%),
+        linear-gradient(135deg, #0f172a, #1e3a8a, #111827);
+      background-size: 165% 165%;
+      animation: heroDrift 11s ease-in-out infinite alternate;
+    }
+
+    .hero-motion-bg.preset-pulse-grid {
+      background-color: #090d16;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 50% 45%, rgba(59, 130, 246, 0.42), rgba(148, 163, 184, 0.18), transparent 72%);
+      background-size: 32px 32px, 32px 32px, 100% 100%;
+      animation: gridPulse 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroDrift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @keyframes gridPulse {
+      0% { filter: brightness(0.95); }
+      100% { filter: brightness(1.14); }
+    }
+
+    .hero-media-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .hero-media-layer.active {
+      display: block;
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 11, 20, 0.06) 0%, rgba(7, 11, 20, 0.54) 100%);
+      pointer-events: none;
+    }
+
+    .profile-identity-wrap {
+      padding: 0 clamp(16px, 3vw, 28px) clamp(20px, 3vw, 28px);
+      text-align: center;
+    }
+
+    .identity-top-row {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: -58px;
+      z-index: 5;
+    }
+
+    .avatar-ring {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #60a5fa, #2563eb, #0f172a);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      flex-shrink: 0;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--bg-elevated);
+      border: 3px solid var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .avatar-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .avatar-photo.active {
+      display: block;
+    }
+
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+    }
+
+    .avatar-fallback.preset-studio {
+      background: linear-gradient(135deg, #2563eb, #1e293b);
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .profile-meta-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+      text-align: left;
+    }
+
+    @media (max-width: 780px) {
+      .profile-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .profile-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.1vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+    }
+
+    .profile-handle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .profile-motto {
+      margin-top: 10px;
+      font-family: var(--font-serif-alt);
+      font-size: 1.16rem;
+      font-style: italic;
+      font-weight: 600;
+      color: #1d4ed8;
+    }
+
+    html[data-theme="dark"] .profile-motto {
+      color: #93c5fd;
+    }
+
+    html[data-theme="dark"] .profile-motto {
+      color: #fca5a5;
+    }
+
+    .cv-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px 17px;
+    }
+
+    .cv-summary-text {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      white-space: pre-line;
+    }
+
+    /* =========================================================================
+       Full-Width Robotic Digital Clock & Three Cooldowns with Glow Lines
+       ========================================================================= */
+    .countdown-banner {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .countdown-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .robot-clock-card {
+      grid-column: 1 / -1;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(7, 11, 20, 0.98), rgba(15, 23, 42, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: clamp(16px, 3vw, 24px);
+      box-shadow: var(--shadow-lg), inset 0 0 38px rgba(37, 99, 235, 0.14);
+      color: var(--paper);
+    }
+
+    .robot-clock-card::before,
+    .robot-clock-card::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: rgba(96, 165, 250, 0.78);
+      pointer-events: none;
+    }
+
+    .robot-clock-card::before {
+      top: 10px;
+      left: 10px;
+      border-top: 2px solid;
+      border-left: 2px solid;
+      border-top-left-radius: 6px;
+    }
+
+    .robot-clock-card::after {
+      bottom: 10px;
+      right: 10px;
+      border-bottom: 2px solid;
+      border-right: 2px solid;
+      border-bottom-right-radius: 6px;
+    }
+
+    .robot-scanline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.8), rgba(255, 255, 255, 0.65), transparent);
+      animation: robotScan 4.5s linear infinite;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    @keyframes robotScan {
+      0% { top: 0%; }
+      100% { top: 100%; }
+    }
+
+    .robot-hud-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .hud-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #bfdbfe;
+      background: rgba(37, 99, 235, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.42);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .hud-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #60a5fa;
+      box-shadow: 0 0 10px #60a5fa;
+      animation: hudPulse 1.3s ease-in-out infinite;
+    }
+
+    @keyframes hudPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.5; }
+    }
+
+    .robot-time-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .robot-digits {
+      font-family: var(--font-mono);
+      font-size: clamp(2rem, 6.4vw, 3.75rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--paper);
+      text-shadow: 0 0 24px rgba(59, 130, 246, 0.46);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.08;
+    }
+
+    .robot-cs {
+      font-size: clamp(1.12rem, 2.5vw, 1.7rem);
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    .hud-colon {
+      color: #60a5fa;
+      animation: colonPulse 1s steps(1, end) infinite;
+    }
+
+    @keyframes colonPulse {
+      50% { opacity: 0.25; }
+    }
+
+    .robot-telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .robot-telemetry-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .telemetry-box {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(247, 244, 238, 0.14);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+    }
+
+    .telemetry-key {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #a8a29e;
+    }
+
+    .telemetry-value {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--paper);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cooldown-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cooldown-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .cooldown-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cooldown-clock {
+      font-family: var(--font-mono);
+      font-size: clamp(1.02rem, 2.2vw, 1.28rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Live Percentage Glow Line */
+    .glow-meter-wrap {
+      margin-top: 12px;
+    }
+
+    .glow-meter-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .glow-meter-track {
+      position: relative;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+    }
+
+    .glow-meter-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #60a5fa, #1d4ed8);
+      box-shadow: 0 0 12px var(--glow-primary), 0 0 20px var(--glow-secondary);
+      transition: width 0.2s linear;
+    }
+
+    .glow-meter-fill::after {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 10px #60a5fa, 0 0 16px #1d4ed8;
+    }
+
+    .glow-meter-fill.emerald {
+      background: linear-gradient(90deg, #93c5fd, #2563eb);
+      box-shadow: 0 0 12px var(--glow-emerald), 0 0 18px var(--glow-secondary);
+    }
+
+    .glow-meter-fill.emerald::after {
+      box-shadow: 0 0 10px #93c5fd, 0 0 16px #2563eb;
+    }
+
+    .glow-meter-fill.amber {
+      background: linear-gradient(90deg, #cbd5e1, #3b82f6);
+      box-shadow: 0 0 12px var(--glow-amber), 0 0 18px var(--glow-primary);
+    }
+
+    .glow-meter-fill.amber::after {
+      box-shadow: 0 0 10px #cbd5e1, 0 0 16px #3b82f6;
+    }
+
+    .glow-meter-fill::after {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 10px var(--terracotta), 0 0 16px var(--cobalt);
+    }
+
+    .glow-meter-fill.emerald {
+      background: linear-gradient(90deg, #10b981, var(--cobalt));
+      box-shadow: 0 0 12px var(--glow-emerald), 0 0 18px var(--glow-secondary);
+    }
+
+    .glow-meter-fill.emerald::after {
+      box-shadow: 0 0 10px #10b981, 0 0 16px var(--cobalt);
+    }
+
+    .glow-meter-fill.amber {
+      background: linear-gradient(90deg, #f59e0b, var(--terracotta));
+      box-shadow: 0 0 12px var(--glow-amber), 0 0 18px var(--glow-primary);
+    }
+
+    .glow-meter-fill.amber::after {
+      box-shadow: 0 0 10px #f59e0b, 0 0 16px var(--terracotta);
+    }
+
+    /* =========================================================================
+       Owner Edit Mode Form
+       ========================================================================= */
+    .edit-panel {
+      margin-top: 18px;
+      border-color: var(--border-strong);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="search"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* =========================================================================
+       Video Clips Grid
+       ========================================================================= */
+    .clips-section {
+      margin-top: 18px;
+    }
+
+    .clips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .clip-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+    }
+
+    .clip-card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050811;
+      display: block;
+    }
+
+    .clip-body {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .clip-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =========================================================================
+       Knowledge Hub (Bilingual World Festivals & 12 Months)
+       ========================================================================= */
+    .hub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill.active {
+      background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .hub-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hub-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hub-title-en {
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+
+    .hub-title-mm {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      margin-top: 2px;
+    }
+
+    html[data-theme="dark"] .hub-title-mm {
+      color: #93c5fd;
+    }
+
+    html[data-theme="dark"] .hub-title-mm {
+      color: #fca5a5;
+    }
+
+    .hub-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .bookmark-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-soft);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .bookmark-btn.saved {
+      background: rgba(37, 99, 235, 0.18);
+      border-color: rgba(96, 165, 250, 0.55);
+      color: #93c5fd;
+    }
+
+    html[data-theme="light"] .bookmark-btn.saved {
+      color: #1d4ed8;
+    }
+
+    html[data-theme="light"] .bookmark-btn.saved {
+      color: #b45309;
+    }
+
+    /* =========================================================================
+       Modal & Toast
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 19, 18, 0.74);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-error {
+      color: var(--danger);
+      font-size: 0.8rem;
+      font-weight: 600;
+      min-height: 20px;
+      margin-top: 6px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: var(--paper);
+      border: 1px solid var(--border-strong);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+      z-index: 95;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       3.5s Animated Intro Overlay
+       ========================================================================= */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(59, 130, 246, 0.24), transparent 52%),
+        radial-gradient(circle at 75% 75%, rgba(29, 78, 216, 0.26), transparent 55%),
+        #070b14;
+      color: #ffffff;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+
+    .intro-overlay.intro-exit {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-overlay.intro-done {
+      display: none;
+    }
+
+    .intro-orb-ring {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8, #0f172a);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 42px rgba(59, 130, 246, 0.55), inset 0 0 18px rgba(255, 255, 255, 0.25);
+      animation: introEmblemReveal 3.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .intro-orb-ring::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 34px;
+      border: 1.5px solid rgba(147, 197, 253, 0.55);
+      animation: introPulseRing 1.75s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .intro-x-glyph {
+      font-family: var(--font-display);
+      font-size: 2.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-shadow: 0 0 20px rgba(147, 197, 253, 0.75);
+    }
+
+    .intro-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      animation: introTextRise 3.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .intro-sub {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      animation: introTextRise 3.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .intro-progress-track {
+      width: min(240px, 68vw);
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .intro-progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #60a5fa, #ffffff, #2563eb);
+      box-shadow: 0 0 14px rgba(96, 165, 250, 0.85);
+      animation: introSweep 3.5s linear forwards;
+    }
+
+    @keyframes introEmblemReveal {
+      0% {
+        transform: scale(0.62) rotate(-14deg);
+        opacity: 0;
+      }
+      22% {
+        transform: scale(1.06) rotate(0deg);
+        opacity: 1;
+      }
+      55% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.12);
+        opacity: 0.92;
+      }
+    }
+
+    @keyframes introPulseRing {
+      0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.45;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 0.95;
+      }
+    }
+
+    @keyframes introTextRise {
+      0% {
+        transform: translateY(14px);
+        opacity: 0;
+      }
+      25% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      85% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-6px);
+        opacity: 0.85;
+      }
+    }
+
+    @keyframes introSweep {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 3.5s Animated Intro Overlay -->
+  <div class="intro-overlay" id="introOverlay" aria-hidden="true">
+    <div class="intro-orb-ring">
+      <span class="intro-x-glyph">X</span>
+    </div>
+    <div class="intro-title">Personal Hub</div>
+    <div class="intro-sub">2D Editorial • Chronograph • Hub</div>
+    <div class="intro-progress-track">
+      <div class="intro-progress-bar"></div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Navigation Bar (3 Primary Tabs: Profile & CV, Video Library, Knowledge Hub) -->
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-mark">X</div>
+        <div>
+          <div class="brand-title">Personal Hub</div>
+          <div class="brand-sub">2D Editorial PWA • Chronograph &amp; Bilingual Hub</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary Tabs">
+        <button type="button" class="nav-tab active" data-view="profile" data-ripple>Profile / X</button>
+        <button type="button" class="nav-tab" data-view="library" data-ripple>Video Library</button>
+        <button type="button" class="nav-tab" data-view="knowledge" data-ripple>Knowledge Hub</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="themeToggleBtn" data-ripple>Theme</button>
+        <button type="button" class="btn" id="copyCvBtn" data-ripple>Copy CV Summary</button>
+        <button type="button" class="btn primary" id="ownerAuthBtn" data-ripple>Unlock Owner</button>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         VIEW 1: PROFILE / X
+         ===================================================================== -->
+    <section id="view-profile" class="view-panel active" aria-label="Profile and X">
+      <article class="card profile-hero-card">
+        <!-- Zero-label TikTok-style cover banner -->
+        <div class="hero-banner" id="heroBanner">
+          <div class="hero-motion-bg preset-cinematic" id="heroMotionBg"></div>
+          <img id="heroCoverPhoto" class="hero-media-layer" alt="" />
+          <video id="heroCoverVideo" class="hero-media-layer" autoplay loop playsinline></video>
+          <div class="hero-vignette"></div>
+        </div>
+
+        <!-- Centered Overlapping PF Avatar + Profile Info + CV Summary -->
+        <div class="profile-identity-wrap">
+          <div class="identity-top-row">
+            <div class="avatar-ring">
+              <div class="avatar-inner">
+                <img id="pfPhotoImg" class="avatar-photo" alt="" />
+                <div id="pfFallback" class="avatar-fallback">TH</div>
+              </div>
+            </div>
+
+            <div class="pill-tag" id="birthdayBadge">Birthday: 12/05/2003</div>
+          </div>
+
+          <div class="profile-meta-grid">
+            <div>
+              <h1 class="profile-name" id="displayName">Thaung Han Min</h1>
+              <div class="profile-handle-row">
+                <span id="displayHandle">@Ichiro2x</span>
+                <span>•</span>
+                <span id="displayEmail">nget6932@gmail.com</span>
+                <span>•</span>
+                <span id="displayTelegram">Ichiro2x</span>
+              </div>
+              <div class="profile-motto" id="displayMotto">Welcome baby</div>
+            </div>
+
+            <div class="cv-box">
+              <div class="kicker">Curriculum Vitae Summary</div>
+              <p class="cv-summary-text" id="displayCvSummary"></p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Full-Width Robotic Digital Clock & Three Cooldowns with Glow Lines -->
+      <section class="countdown-banner" aria-label="Robotic Clock and Cooldowns">
+        <div class="robot-clock-card">
+          <div class="robot-scanline"></div>
+          <div class="robot-hud-header">
+            <span class="hud-chip"><span class="hud-pulse-dot"></span>CYBER-ROBOTIC CHRONOGRAPH</span>
+            <span class="hud-chip" id="hudAmPmBadge">PM</span>
+          </div>
+
+          <div class="robot-time-main">
+            <div class="robot-digits" id="robotClockDigits">00<span class="hud-colon">:</span>00<span class="hud-colon">:</span>00<span class="robot-cs">.00</span></div>
+            <div class="pill-tag" id="hudDayProgressTag">24h Cycle: 0.00%</div>
+          </div>
+
+          <div class="robot-telemetry-grid">
+            <div class="telemetry-box">
+              <div class="telemetry-key">Date</div>
+              <div class="telemetry-value" id="hudDateVal">—</div>
+            </div>
+            <div class="telemetry-box">
+              <div class="telemetry-key">Day of Year</div>
+              <div class="telemetry-value" id="hudDayOfYearVal">—</div>
+            </div>
+            <div class="telemetry-box">
+              <div class="telemetry-key">Timezone</div>
+              <div class="telemetry-value" id="hudTzVal">—</div>
+            </div>
+          </div>
+
+          <div class="glow-meter-wrap">
+            <div class="glow-meter-head">
+              <span>CHRONOGRAPH PROGRESS</span>
+              <span id="clockPctLabel">0.00%</span>
+            </div>
+            <div class="glow-meter-track">
+              <div class="glow-meter-fill" id="clockGlowBar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Birthday Cooldown (12/05/2003 default) -->
+        <div class="cooldown-card">
+          <div>
+            <div class="cooldown-title">Birthday Cooldown</div>
+            <div class="cooldown-sub" id="bdayTargetLabel">Target: 12/05/2003</div>
+          </div>
+          <div class="cooldown-clock" id="bdayCountdownVal">00d 00h 00m 00s</div>
+          <div class="glow-meter-wrap">
+            <div class="glow-meter-head">
+              <span>BIRTHDAY CYCLE</span>
+              <span id="bdayPctLabel">0.00%</span>
+            </div>
+            <div class="glow-meter-track">
+              <div class="glow-meter-fill" id="bdayGlowBar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 365 Days Cooldown -->
+        <div class="cooldown-card">
+          <div>
+            <div class="cooldown-title">365-Day Cycle</div>
+            <div class="cooldown-sub">365-Day Rolling Cycle</div>
+          </div>
+          <div class="cooldown-clock" id="days365CountdownVal">365d 00h 00m 00s</div>
+          <div class="glow-meter-wrap">
+            <div class="glow-meter-head">
+              <span>365-DAY CYCLE</span>
+              <span id="days365PctLabel">0.00%</span>
+            </div>
+            <div class="glow-meter-track">
+              <div class="glow-meter-fill emerald" id="days365GlowBar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Myanmar Era Cooldown -->
+        <div class="cooldown-card">
+          <div>
+            <div class="cooldown-title">Myanmar Era</div>
+            <div class="cooldown-sub" id="mmEraTargetLabel">Myanmar New Year / Era</div>
+          </div>
+          <div class="cooldown-clock" id="mmEraCountdownVal">00d 00h 00m 00s</div>
+          <div class="glow-meter-wrap">
+            <div class="glow-meter-head">
+              <span>MYANMAR ERA CYCLE</span>
+              <span id="mmEraPctLabel">0.00%</span>
+            </div>
+            <div class="glow-meter-track">
+              <div class="glow-meter-fill amber" id="mmEraGlowBar"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Owner-Only Edit Mode Panel -->
+      <section class="card edit-panel owner-only" id="ownerEditPanel" aria-label="Owner Edit Mode">
+        <div class="kicker">Owner Edit Mode • Unlocked</div>
+        <h2 style="font-size:1.15rem; font-weight:800;">Profile, PF &amp; Cover Video/Photo, PIN &amp; Publish Studio</h2>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="editName">Full Name</label>
+            <input type="text" id="editName" maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="editHandle">Handle / Username</label>
+            <input type="text" id="editHandle" maxlength="80" />
+          </div>
+          <div class="field">
+            <label for="editEmail">Email</label>
+            <input type="text" id="editEmail" maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="editTelegram">Telegram / Role Tag</label>
+            <input type="text" id="editTelegram" maxlength="80" />
+          </div>
+          <div class="field">
+            <label for="editMotto">Tagline / Motto</label>
+            <input type="text" id="editMotto" maxlength="180" />
+          </div>
+          <div class="field">
+            <label for="editBirthday">Birthday (Default: 2003-05-12 / 12/05/2003)</label>
+            <input type="date" id="editBirthday" />
+          </div>
+          <div class="field">
+            <label for="editMotionPreset">Hero Motion Theme</label>
+            <select id="editMotionPreset">
+              <option value="cinematic">Cinematic</option>
+              <option value="aurora">Aurora</option>
+              <option value="sunset">Sunset</option>
+              <option value="pulse-grid">Pulse Grid</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="editAvatarPreset">PF Avatar Style</label>
+            <select id="editAvatarPreset">
+              <option value="initials">Initials Monogram</option>
+              <option value="studio">Studio Gradient</option>
+              <option value="custom">Uploaded PF Photo</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="editCvSummary">CV Summary</label>
+            <textarea id="editCvSummary" maxlength="1500"></textarea>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn primary" id="saveProfileBtn" data-ripple>Save Profile &amp; CV</button>
+
+          <label class="btn" for="pfPhotoInput" style="margin:0;" data-ripple>Upload PF</label>
+          <input type="file" id="pfPhotoInput" accept="image/*" style="display:none;" />
+          <button type="button" class="btn danger" id="removePfPhotoBtn" data-ripple>Remove PF</button>
+
+          <label class="btn primary" for="coverVideoInput" style="margin:0;" data-ripple>Upload Cover Video</label>
+          <input type="file" id="coverVideoInput" accept="video/*" style="display:none;" />
+
+          <label class="btn" for="coverPhotoInput" style="margin:0;" data-ripple>Upload Cover Photo</label>
+          <input type="file" id="coverPhotoInput" accept="image/*" style="display:none;" />
+
+          <button type="button" class="btn danger" id="clearCoverMediaBtn" data-ripple>Clear Cover Media</button>
+        </div>
+
+        <div class="form-grid" style="margin-top:16px; border-top:1px solid var(--border); padding-top:14px;">
+          <div class="field">
+            <label for="newOwnerPinInput">Change Owner PIN (4–8 digits)</label>
+            <input type="password" id="newOwnerPinInput" inputmode="numeric" maxlength="8" placeholder="Enter 4 to 8 digits" autocomplete="new-password" />
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <button type="button" class="btn" id="updatePinBtn" data-ripple>Update Owner PIN</button>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn success" id="downloadPublishedHtmlBtn" data-ripple>Download Published HTML</button>
+          <button type="button" class="btn" id="copyEmbedSnippetBtn" data-ripple>Copy Embed Snippet</button>
+          <button type="button" class="btn" id="exportJsonBtn" data-ripple>Export JSON</button>
+          <label class="btn" for="importJsonInput" style="margin:0;" data-ripple>Import JSON</label>
+          <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
+        </div>
+      </section>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: VIDEO LIBRARY (DEDICATED MULTI-VIDEO MEDIA PAGE)
+         ===================================================================== -->
+    <section id="view-library" class="view-panel" aria-label="Video Library">
+      <div class="card clips-section" id="clipsSection" style="margin-top:0;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <div class="kicker">Media Library • Dedicated Page</div>
+            <h2 style="font-size:1.18rem; font-weight:800;">Video Library</h2>
+            <p class="muted" style="font-size:0.84rem;">Single-video playback enforced across saved clips and cover media; automatically pauses when leaving this tab.</p>
+          </div>
+
+          <div class="owner-only-flex" style="align-items:center; gap:8px;">
+            <label class="btn primary" for="multiClipsInput" style="margin:0;" data-ripple>Add Video Clips</label>
+            <input type="file" id="multiClipsInput" accept="video/*" multiple style="display:none;" />
+          </div>
+        </div>
+
+        <div class="clips-grid" id="clipsGrid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: KNOWLEDGE HUB (BILINGUAL WORLD FESTIVALS & 12 MONTHS)
+         ===================================================================== -->
+    <section id="view-knowledge" class="view-panel" aria-label="Knowledge Hub">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px;">
+          <div>
+            <div class="kicker">Bilingual Reference • English &amp; မြန်မာ</div>
+            <h2 style="font-family:var(--font-display); font-size:1.35rem; font-weight:800;">Knowledge Hub</h2>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Language Mode">
+            <button type="button" class="filter-pill active" data-lang-mode="bilingual">EN + မြန်မာ</button>
+            <button type="button" class="filter-pill" data-lang-mode="en">English</button>
+            <button type="button" class="filter-pill" data-lang-mode="mm">မြန်မာ</button>
+          </div>
+        </div>
+
+        <div class="hub-controls">
+          <div class="filter-pills">
+            <button type="button" class="filter-pill active" id="hubTabFestivals">World Festivals</button>
+            <button type="button" class="filter-pill" id="hubTabMonths">12 Months</button>
+          </div>
+
+          <div style="flex:1; min-width:210px; max-width:340px;">
+            <input type="search" id="hubSearchInput" placeholder="Search English or မြန်မာ..." />
+          </div>
+        </div>
+
+        <div class="filter-pills" id="regionPillsRow" style="margin-top:12px;">
+          <button type="button" class="filter-pill active" data-region="all">All Regions</button>
+          <button type="button" class="filter-pill" data-region="saved">★ Saved</button>
+          <button type="button" class="filter-pill" data-region="myanmar">Myanmar</button>
+          <button type="button" class="filter-pill" data-region="east-se-asia">East &amp; SE Asia</button>
+          <button type="button" class="filter-pill" data-region="south-asia-mena">South Asia &amp; MENA</button>
+          <button type="button" class="filter-pill" data-region="global-western">Global &amp; Western</button>
+        </div>
+
+        <div class="hub-grid" id="hubGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Owner PIN Modal -->
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card">
+      <div class="kicker">Owner Authentication</div>
+      <h3 id="pinModalTitle" style="font-size:1.1rem; font-weight:800;">Enter Owner PIN</h3>
+      <p class="muted" style="font-size:0.82rem; margin-top:4px;">Unlock Edit Mode to modify profile, media, PIN, and published snapshots.</p>
+      <div class="field" style="margin-top:12px;">
+        <label for="pinEntryInput">PIN Code</label>
+        <input type="password" id="pinEntryInput" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off" />
+      </div>
+      <div class="modal-error" id="pinModalError"></div>
+      <div class="action-row" style="justify-content:flex-end; margin-top:12px;">
+        <button type="button" class="btn" id="cancelPinBtn" data-ripple>Cancel</button>
+        <button type="button" class="btn primary" id="confirmPinBtn" data-ripple>Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         Constants & Embedded Public Snapshot Baseline
+         ===================================================================== */
+      const DEFAULT_PIN = "0648";
+      const DEFAULT_BIRTHDAY = "2003-05-12";
+      const STORAGE_KEY = "personal_hub_state_v1";
+      const DB_NAME = "PersonalHubDbV1";
+      const STORE_NAME = "media_store";
+
+      const EMBED_START_MARKER = "/* __EMBEDDED_PUBLIC_STATE_START__ */";
+      const EMBED_END_MARKER = "/* __EMBEDDED_PUBLIC_STATE_END__ */";
+
+      /* __EMBEDDED_PUBLIC_STATE_START__ */
+      window.__EMBEDDED_PUBLIC_STATE__ = {
+        birthday: "2003-05-12",
+        motionPreset: "cinematic",
+        savedFestivals: [],
+        profile: {
+          name: "Thaung Han Min",
+          handle: "@Ichiro2x",
+          email: "nget6932@gmail.com",
+          telegram: "Ichiro2x",
+          motto: "Welcome baby",
+          avatarPreset: "initials",
+          cvSummary: "Creative technologist crafting bilingual utilities, mobile-first web tools, and editorial interfaces."
+        }
+      };
+      /* __EMBEDDED_PUBLIC_STATE_END__ */
+
+      /* =====================================================================
+         Bilingual Knowledge Hub Data (World Festivals & 12 Months)
+         ===================================================================== */
+      const WORLD_FESTIVALS = [
+        {
+          id: "thingyan",
+          region: "myanmar",
+          en: "Thingyan Water Festival",
+          mm: "သင်္ကြန်ရေသဘင်ပွဲတော်",
+          when: "Mid-April • Tagu (တန်ခူးလ)",
+          noteEn: "Cultural Note: Water symbolizes cleansing, goodwill, and the turn of the Myanmar solar new year.",
+          noteMm: "ယဉ်ကျေးမှုမှတ်စု - ရေသည် သန့်စင်ခြင်း၊ မေတ္တာထားခြင်းနှင့် မြန်မာနှစ်သစ်ကူး ပြောင်းလဲခြင်းကို ကိုယ်စားပြုသည်။",
+          descEn: "Traditional Myanmar New Year water celebration marking renewal and washing away old burdens.",
+          descMm: "နှစ်ဟောင်းမှ အညစ်အကြေးများ ဆေးကြောသန့်စင်ပြီး နှစ်သစ်ကို ကြိုဆိုသော မြန်မာ့ရိုးရာ နှစ်သစ်ကူးပွဲတော်။"
+        },
+        {
+          id: "kason-banyan",
+          region: "myanmar",
+          en: "Kason Full Moon Watering Festival",
+          mm: "ကဆုန်လပြည့် ညောင်ရေသွန်းပွဲတော်",
+          when: "May • Kason (ကဆုန်လ)",
+          noteEn: "Cultural Note: Celebrates the sacred Bodhi tree where enlightenment is honored.",
+          noteMm: "ယဉ်ကျေးမှုမှတ်စု - ဗုဒ္ဓမြတ်စွာဘုရား ပွင့်တော်မူရာ ဗောဓိညောင်ပင်ကို ရေသွန်းလောင်းပူဇော်သော ဓလေ့ဖြစ်သည်။",
+          descEn: "Pouring sacred water onto Bodhi trees during hot dry weather in honor of enlightenment.",
+          descMm: "ပူပြင်းခြောက်သွေ့သော ကဆုန်လတွင် ဗောဓိညောင်ပင်များကို ရေသွန်းလောင်းပူဇော်သော ဗုဒ္ဓဘာသာယဉ်ကျေးမှုပွဲ။"
+        },
+        {
+          id: "thadingyut",
+          region: "myanmar",
+          en: "Thadingyut Festival of Lights",
+          mm: "သီတင်းကျွတ် မီးထွန်းပွဲတော်",
+          when: "October • Thadingyut (သီတင်းကျွတ်လ)",
+          noteEn: "Cultural Note: Marks the end of Buddhist Lent (Vassa) and respect shown to elders and teachers.",
+          noteMm: "ယဉ်ကျေးမှုမှတ်စု - ဝါတွင်းကာလ ပြီးဆုံးခြင်းနှင့် မိဘဆရာသမား ကြီးသူများအား ပူဇော်ကန်တော့ခြင်း အခါသမယဖြစ်သည်။",
+          descEn: "Illuminating homes and pagodas with lanterns and candles to welcome descending light.",
+          descMm: "ဆီမီးနှင့် မီးပုံးများ ထွန်းညှိပူဇော်ပြီး ကြီးသူများအား ကန်တော့ကြသော မီးထွန်းပွဲတော်။"
+        },
+        {
+          id: "tazaungdaing",
+          region: "myanmar",
+          en: "Tazaungdaing Fire Balloon Festival",
+          mm: "တန်ဆောင်မုန်း မီးပုံးပျံပွဲတော်",
+          when: "November • Tazaungmon (တန်ဆောင်မုန်းလ)",
+          noteEn: "Cultural Note: Combines night-sky fire balloons with community robe-weaving and offerings.",
+          noteMm: "ယဉ်ကျေးမှုမှတ်စု - မီးပုံးပျံလွှတ်တင်ခြင်းနှင့် မသိုးသင်္ကန်းရက်လုပ် လှူဒါန်းခြင်းဓလေ့များ ပါဝင်သည်။",
+          descEn: "Sky lanterns and fire balloons light up the night alongside Kathina robe offerings.",
+          descMm: "မီးပုံးပျံများ လွှတ်တင်ခြင်းနှင့် ကထိန်သင်္ကန်း ဆက်ကပ်ခြင်းများဖြင့် ကျင်းပသော ပွဲတော်။"
+        },
+        {
+          id: "lunar-new-year",
+          region: "east-se-asia",
+          en: "Lunar New Year / Spring Festival",
+          mm: "တရုတ်နှစ်သစ်ကူးပွဲတော်",
+          when: "Jan – Feb (Lunisolar)",
+          noteEn: "Cultural Note: Follows the lunisolar calendar; red symbolizes luck, vitality, and protection.",
+          noteMm: "ယဉ်ကျေးမှုမှတ်စု - လunisolar ပြက္ခဒိန်အရ ကျင်းပပြီး အနီရောင်သည် ကံကောင်းခြင်းနှင့် စွမ်းအင်ကို ကိုယ်စားပြုသည်။",
+          descEn: "Family reunions, red envelopes, and lantern parades across East and Southeast Asia.",
+          descMm: "မိသားစုပြန်လည်ဆုံဆည်းခြင်း၊ အန်ပေါင်းပေးခြင်းနှင့် မီးပုံးပွဲများဖြင့် ကျင်းပသော နှစ်သစ်ကူးပွဲတော်။"
+        },
+        {
+          id: "songkran",
+          region: "east-se-asia",
+          en: "Songkran Water Festival",
+          mm: "ဆွန်းကရမ် ရေသဘင်ပွဲတော်",
+          when: "April 13–15",
+          noteEn: "Cultural Note: Shares spring solar new year roots and gentle blessing rituals across the region.",
+          noteMm: "ယဉ်ကျေးမှုမှတ်စု - နွေဦးနှစ်သစ်ကူး အစဉ်အလာနှင့် မင်္ဂလာရေပက်ဖျန်း ဆုမွန်ကောင်းတောင်းခြင်း ဓလေ့ဖြစ်သည်။",
+          descEn: "Southeast Asian new year water splashing and merit-making traditions.",
+          descMm: "အရှေ့တောင်အာရှ နှစ်သစ်ကူး ရေပက်ဖျန်းခြင်းနှင့် ကုသိုလ်ကောင်းမှု ပြုလုပ်သော ပွဲတော်။"
+        },
+        {
+          id: "mid-autumn",
+          region: "east-se-asia",
+          en: "Mid-Autumn Moon Festival",
+          mm: "လပြည့်ည မုန့်လပုံပွဲတော်",
+          when: "September – October",
+          noteEn: "Cultural Note: Round mooncakes represent completeness, unity, and family togetherness.",
+          noteMm: "ယဉ်ကျေးမှုမှတ်စု - လုံးဝန်းသော လမုန့်များသည် ပြည့်စုံခြင်းနှင့် မိသားစု စည်းလုံးညီညွတ်ခြင်းကို ဖော်ညွှန်းသည်။",
+          descEn: "Harvest appreciation under the full moon with mooncakes and glowing lanterns.",
+          descMm: "လပြည့်ညအောက်တွင် လမုန့်များ စားသုံးပြီး မီးပုံးများဖြင့် ကျေးဇူးတရား ဖော်ပြသော ပွဲတော်။"
+        },
+        {
+          id: "diwali",
+          region: "south-asia-mena",
+          en: "Diwali Festival of Lights",
+          mm: "ဒီပါဝလီ မီးပွဲတော်",
+          when: "Oct – Nov (Kartika)",
+          noteEn: "Cultural Note: Lamps symbolize inner clarity, wisdom, and hope triumphing over darkness.",
+          noteMm: "ယဉ်ကျေးမှုမှတ်စု - ဆီမီးများသည် အသိဉာဏ်အလင်းနှင့် မျှော်လင့်ချက်က အမှောင်ကို လွှမ်းမိုးခြင်းကို ပြသည်။",
+          descEn: "Clay diyas, rangoli art, and fireworks celebrating light over darkness.",
+          descMm: "ဆီမီးခွက်များ ထွန်းညှိပြီး အလင်းရောင်က အမှောင်ကို အောင်နိုင်ခြင်းကို ဂုဏ်ပြုသော ပွဲတော်။"
+        },
+        {
+          id: "holi",
+          region: "south-asia-mena",
+          en: "Holi Festival of Colors",
+          mm: "ဟိုလီ အရောင်ခြယ်ပွဲတော်",
+          when: "March (Phalguna)",
+          noteEn: "Cultural Note: Celebrates the arrival of spring and renewal of friendships across communities.",
+          noteMm: "ယဉ်ကျေးမှုမှတ်စု - နွေဦးရာသီ ရောက်ရှိခြင်းနှင့် လူမှုအသိုင်းအဝိုင်းအကြား ခင်မင်ရင်းနှီးမှု အသစ်ပြန်လည်ဖြစ်ပေါ်ခြင်းပွဲ။",
+          descEn: "Joyous spring celebration throwing vibrant colored powders and music.",
+          descMm: "နွေဦးရာသီကို ကြိုဆိုပြီး အရောင်အသွေးစုံလင်သော အမှုန့်များဖြင့် ပျော်ရွှင်စွာ ဆင်နွှဲသော ပွဲတော်။"
+        },
+        {
+          id: "eid-al-fitr",
+          region: "south-asia-mena",
+          en: "Eid al-Fitr",
+          mm: "အိဒ်အယ်လ်ဖီသရ် ပွဲတော်",
+          when: "Lunar Shawwal 1",
+          noteEn: "Cultural Note: Emphasizes gratitude, charity (Zakat al-Fitr), and welcoming neighbors.",
+          noteMm: "ယဉ်ကျေးမှုမှတ်စု - ကျေးဇူးတင်ခြင်း၊ စွန့်ကြဲလှူဒါန်းခြင်းနှင့် အိမ်နီးချင်းများအား ဖိတ်ခေါ်ဧည့်ခံခြင်း အခါသမယဖြစ်သည်။",
+          descEn: "Festival of breaking the fast marked by morning prayers, charity, and festive gatherings.",
+          descMm: "ဥပုသ်လ ပြီးဆုံးခြင်းကို ဂုဏ်ပြုသော ဆုတောင်းပွဲ၊ စတုဒိသာနှင့် မိသားစု စုဝေးပွဲတော်။"
+        },
+        {
+          id: "new-year-day",
+          region: "global-western",
+          en: "International New Year's Day",
+          mm: "နိုင်ငံတကာ နှစ်သစ်ကူးနေ့",
+          when: "January 1",
+          noteEn: "Cultural Note: Widely used for civic calendars, timekeeping resets, and annual goal setting.",
+          noteMm: "ယဉ်ကျေးမှုမှတ်စု - နိုင်ငံတကာ ပြက္ခဒိန်စနစ်အရ နှစ်သစ်စတင်ခြင်းနှင့် နှစ်စဉ် ရည်မှန်းချက်များ ချမှတ်သောနေ့။",
+          descEn: "Global Gregorian calendar transition celebrated worldwide with countdowns and resolutions.",
+          descMm: "ကမ္ဘာတစ်ဝန်း ဂရီဂိုရီယန် ပြက္ခဒိန်အရ နှစ်သစ်ကို ကြိုဆိုသော နေ့ထူးနေ့မြတ်။"
+        },
+        {
+          id: "earth-day",
+          region: "global-western",
+          en: "Earth Day",
+          mm: "ကမ္ဘာမြေနေ့",
+          when: "April 22",
+          noteEn: "Cultural Note: Founded in 1970 to promote climate literacy, biodiversity, and sustainable habits.",
+          noteMm: "ယဉ်ကျေးမှုမှတ်စု - ၁၉၇၀ ခုနှစ်တွင် စတင်ခဲ့ပြီး ရာသီဥတု အသိပညာနှင့် ရေရှည်တည်တံ့သော နေထိုင်မှုကို အားပေးသည်။",
+          descEn: "Worldwide environmental awareness day supporting reforestation, clean energy, and conservation.",
+          descMm: "သဘာဝပတ်ဝန်းကျင် ထိန်းသိမ်းရေး၊ သစ်ပင်စိုက်ပျိုးရေးနှင့် ဂေဟစနစ် ကာကွယ်ရေးနေ့။"
+        },
+        {
+          id: "winter-solstice",
+          region: "global-western",
+          en: "Solstice & Winter Light Celebrations",
+          mm: "ဆောင်းယဉ်စွန်းချိန်နှင့် အလင်းပွဲတော်များ",
+          when: "December 20–25",
+          noteEn: "Cultural Note: Astronomical turning point where daylight begins lengthening in the Northern Hemisphere.",
+          noteMm: "ယဉ်ကျေးမှုမှတ်စု - မြောက်ကမ္ဘာခြမ်းတွင် နေ့တာ ပြန်လည်ရှည်လာသော နက္ခတ္တဗေဒဆိုင်ရာ ပြောင်းလဲချိန်ဖြစ်သည်။",
+          descEn: "Seasonal gatherings marking longest nights, warmth, generosity, and turning toward longer days.",
+          descMm: "ညတာအရှည်ဆုံး ဆောင်းရာသီကာလတွင် နွေးထွေးမှုနှင့် မျှဝေခြင်းများဖြင့် ကျင်းပသော ပွဲတော်များ။"
+        }
+      ];
+
+      const TWELVE_MONTHS = [
+        { num: "01", en: "January", mm: "ဇန်နဝါရီ", mmLunar: "ပြာသို / တပို့တွဲ", noteEn: "Start of the Gregorian year; crisp winter mornings.", noteMm: "နှစ်သစ်၏ ပထမလဖြစ်ပြီး အေးမြသော ဆောင်းရာသီကာလ။" },
+        { num: "02", en: "February", mm: "ဖေဖော်ဝါရီ", mmLunar: "တပို့တွဲ / တပေါင်း", noteEn: "Shortest month; late winter transitions.", noteMm: "ရက်အနည်းဆုံးလဖြစ်ပြီး ဆောင်းကုန်နွေကူးကာလ။" },
+        { num: "03", en: "March", mm: "မတ်", mmLunar: "တပေါင်း / တန်ခူး", noteEn: "Vernal equinox arrives; warming days.", noteMm: "နွေဦးရာသီ စတင်ပြီး ရာသီဥတု ပိုမိုနွေးထွေးလာသောလ။" },
+        { num: "04", en: "April", mm: "ဧပြီ", mmLunar: "တန်ခူး / ကဆုန်", noteEn: "Spring water festivals and new year traditions.", noteMm: "သင်္ကြန်ရေသဘင်နှင့် နှစ်သစ်ကူးပွဲတော်များ ရှိသောလ။" },
+        { num: "05", en: "May", mm: "မေ", mmLunar: "ကဆုန် / နယုန်", noteEn: "Early summer heat and pre-monsoon skies.", noteMm: "နွေရာသီအထွတ်အထိပ်နှင့် မိုးဦးကျရာသီ အစပိုင်း။" },
+        { num: "06", en: "June", mm: "ဇွန်", mmLunar: "နယုန် / ဝါဆို", noteEn: "Summer solstice in the north; rainy season growth.", noteMm: "မိုးရာသီ စိုက်ပျိုးရေးကာလနှင့် နေ့တာအရှည်ဆုံးလ။" },
+        { num: "07", en: "July", mm: "ဇူလိုင်", mmLunar: "ဝါဆို / ဝါခေါင်", noteEn: "Mid-year monsoon clouds and lush greenery.", noteMm: "မိုးသည်းထန်ပြီး သဘာဝပတ်ဝန်းကျင် စိမ်းလန်းစိုပြည်သောလ။" },
+        { num: "08", en: "August", mm: "ဩဂုတ်", mmLunar: "ဝါခေါင် / တော်သလင်း", noteEn: "Late summer rains and harvest preparation.", noteMm: "မိုးရာသီနှောင်းပိုင်းနှင့် စိုက်ပျိုးရေး လုပ်ငန်းများ။" },
+        { num: "09", en: "September", mm: "စက်တင်ဘာ", mmLunar: "တော်သလင်း / သီတင်းကျွတ်", noteEn: "Autumn equinox; shifting winds and milder air.", noteMm: "ဆောင်းဦးရာသီ အစဖြစ်ပြီး ရာသီဥတု မျှတလာသောလ။" },
+        { num: "10", en: "October", mm: "အောက်တိုဘာ", mmLunar: "သီတင်းကျွတ် / တန်ဆောင်မုန်း", noteEn: "Autumn lantern festivals and crisp evenings.", noteMm: "သီတင်းကျွတ် မီးထွန်းပွဲတော်နှင့် ကြည်လင်သော ညများ။" },
+        { num: "11", en: "November", mm: "နိုဝင်ဘာ", mmLunar: "တန်ဆောင်မုန်း / နတ်တော်", noteEn: "Cooler autumn days leading toward winter.", noteMm: "ဆောင်းရာသီသို့ ဦးတည်ပြီး အေးမြလာသောလ။" },
+        { num: "12", en: "December", mm: "ဒီဇင်ဘာ", mmLunar: "နတ်တော် / ပြာသို", noteEn: "Winter solstice and year-end reflections.", noteMm: "နှစ်ကုန်လဖြစ်ပြီး ဆောင်းရာသီ အအေးပိုလာသောလ။" }
+      ];
+
+      /* =====================================================================
+         Safe Storage Wrappers (localStorage + IndexedDB + Memory Fallback)
+         ===================================================================== */
+      const memoryStorage = new Map();
+      const memoryMediaStore = new Map();
+
+      function safeStorageGet(key) {
+        try {
+          if (window.localStorage) {
+            const val = window.localStorage.getItem(key);
+            if (val !== null) return val;
+          }
+        } catch (_e) {
+          // Ignore storage access errors
+        }
+        return memoryStorage.has(key) ? memoryStorage.get(key) : null;
+      }
+
+      function safeStorageSet(key, value) {
+        memoryStorage.set(key, value);
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, value);
+          }
+        } catch (_e) {
+          // Memory fallback remains active
+        }
+      }
+
+      let dbPromise = null;
+      function openMediaDb() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve) => {
+          try {
+            if (!("indexedDB" in window) || !window.indexedDB) {
+              resolve(null);
+              return;
+            }
+            const req = window.indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = (event) => {
+              try {
+                const db = event.target.result;
+                if (!db.objectStoreNames.contains(STORE_NAME)) {
+                  db.createObjectStore(STORE_NAME);
+                }
+              } catch (_err) {
+                // Ignore store creation error
+              }
+            };
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch (_err) {
+            resolve(null);
+          }
+        });
+        return dbPromise;
+      }
+
+      async function saveMediaBlob(key, blob) {
+        memoryMediaStore.set(key, blob);
+        try {
+          const db = await openMediaDb();
+          if (!db) return;
+          await new Promise((resolve) => {
+            try {
+              const tx = db.transaction(STORE_NAME, "readwrite");
+              const store = tx.objectStore(STORE_NAME);
+              const putReq = store.put(blob, key);
+              putReq.onsuccess = () => resolve();
+              putReq.onerror = () => resolve();
+              tx.onabort = () => resolve();
+            } catch (_e) {
+              resolve();
+            }
+          });
+        } catch (_e) {
+          // Memory fallback remains active
+        }
+      }
+
+      async function loadMediaBlob(key) {
+        if (memoryMediaStore.has(key)) {
+          return memoryMediaStore.get(key);
+        }
+        try {
+          const db = await openMediaDb();
+          if (!db) return null;
+          return await new Promise((resolve) => {
+            try {
+              const tx = db.transaction(STORE_NAME, "readonly");
+              const store = tx.objectStore(STORE_NAME);
+              const getReq = store.get(key);
+              getReq.onsuccess = () => {
+                const res = getReq.result || null;
+                if (res) memoryMediaStore.set(key, res);
+                resolve(res);
+              };
+              getReq.onerror = () => resolve(null);
+            } catch (_e) {
+              resolve(null);
+            }
+          });
+        } catch (_e) {
+          return null;
+        }
+      }
+
+      async function deleteMediaBlob(key) {
+        memoryMediaStore.delete(key);
+        try {
+          const db = await openMediaDb();
+          if (!db) return;
+          await new Promise((resolve) => {
+            try {
+              const tx = db.transaction(STORE_NAME, "readwrite");
+              const store = tx.objectStore(STORE_NAME);
+              const delReq = store.delete(key);
+              delReq.onsuccess = () => resolve();
+              delReq.onerror = () => resolve();
+            } catch (_e) {
+              resolve();
+            }
+          });
+        } catch (_e) {
+          // Ignore
+        }
+      }
+
+      /* =====================================================================
+         State & Snapshot Sanitization
+         ===================================================================== */
+      function sanitizeBirthday(raw) {
+        if (typeof raw === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.trim())) {
+          const parts = raw.trim().split("-").map(Number);
+          const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+          if (
+            dt.getUTCFullYear() === parts[0] &&
+            dt.getUTCMonth() === parts[1] - 1 &&
+            dt.getUTCDate() === parts[2]
+          ) {
+            return raw.trim();
+          }
+        }
+        return DEFAULT_BIRTHDAY;
+      }
+
+      function sanitizeSnapshot(raw) {
+        const src = raw && typeof raw === "object" ? raw : {};
+        const p = src.profile && typeof src.profile === "object" ? src.profile : {};
+        const validPresets = ["cinematic", "aurora", "sunset", "pulse-grid"];
+        const validAvatars = ["initials", "studio", "custom"];
+        return {
+          birthday: sanitizeBirthday(src.birthday),
+          motionPreset: validPresets.includes(src.motionPreset) ? src.motionPreset : "cinematic",
+          savedFestivals: Array.isArray(src.savedFestivals)
+            ? Array.from(new Set(src.savedFestivals.filter((x) => typeof x === "string" && x.trim())))
+            : [],
+          profile: {
+            name: typeof p.name === "string" && p.name.trim() ? p.name.trim().slice(0, 120) : "Thaung Han Min",
+            handle: typeof p.handle === "string" && p.handle.trim() ? p.handle.trim().slice(0, 80) : "@Ichiro2x",
+            email: typeof p.email === "string" ? p.email.trim().slice(0, 120) : "nget6932@gmail.com",
+            telegram: typeof p.telegram === "string" ? p.telegram.trim().slice(0, 80) : "Ichiro2x",
+            motto: typeof p.motto === "string" ? p.motto.slice(0, 180) : "Welcome baby",
+            avatarPreset: validAvatars.includes(p.avatarPreset) ? p.avatarPreset : "initials",
+            cvSummary: typeof p.cvSummary === "string"
+              ? p.cvSummary.slice(0, 1500)
+              : "Creative technologist crafting bilingual utilities, mobile-first web tools, and editorial interfaces."
+          }
+        };
+      }
+
+      const embeddedBaseline = sanitizeSnapshot(window.__EMBEDDED_PUBLIC_STATE__);
+
+      function createInitialState() {
+        const base = {
+          theme: "dark",
+          ownerUnlocked: false,
+          ownerPin: DEFAULT_PIN,
+          activeTab: "profile",
+          coverType: "motion", // "motion" | "photo" | "video"
+          motionPreset: embeddedBaseline.motionPreset,
+          hasCustomPfPhoto: false,
+          birthday: embeddedBaseline.birthday,
+          savedFestivals: embeddedBaseline.savedFestivals.slice(),
+          profile: { ...embeddedBaseline.profile },
+          clips: [], // [{ id, name, mediaKey }]
+          langMode: "bilingual", // "bilingual" | "en" | "mm"
+          hubMode: "festivals", // "festivals" | "months"
+          regionFilter: "all",
+          searchQuery: ""
+        };
+
+        try {
+          const rawSaved = safeStorageGet(STORAGE_KEY);
+          if (!rawSaved) return base;
+          const parsed = JSON.parse(rawSaved);
+          if (!parsed || typeof parsed !== "object") return base;
+
+          const mergedProfile = {
+            ...base.profile,
+            ...(parsed.profile && typeof parsed.profile === "object" ? parsed.profile : {})
+          };
+          const hasPf = typeof parsed.hasCustomPfPhoto === "boolean"
+            ? parsed.hasCustomPfPhoto
+            : mergedProfile.avatarPreset === "custom";
+          if (!hasPf && mergedProfile.avatarPreset === "custom") {
+            mergedProfile.avatarPreset = "initials";
+          }
+
+          const validCoverTypes = ["motion", "photo", "video"];
+          const coverType = validCoverTypes.includes(parsed.coverType) ? parsed.coverType : "motion";
+          const validPresets = ["cinematic", "aurora", "sunset", "pulse-grid"];
+          const motionPreset = validPresets.includes(parsed.motionPreset) ? parsed.motionPreset : base.motionPreset;
+
+          const clips = Array.isArray(parsed.clips)
+            ? parsed.clips
+                .filter((c) => c && typeof c.id === "number" && typeof c.mediaKey === "string")
+                .map((c) => ({
+                  id: c.id,
+                  name: typeof c.name === "string" && c.name.trim() ? c.name.trim() : `Clip #${c.id}`,
+                  mediaKey: c.mediaKey
+                }))
+            : [];
+
+          const validLangModes = ["bilingual", "en", "mm"];
+          const langMode = validLangModes.includes(parsed.langMode) ? parsed.langMode : "bilingual";
+          const validTabs = ["profile", "library", "knowledge"];
+          const activeTab = validTabs.includes(parsed.activeTab) ? parsed.activeTab : "profile";
+
+          return {
+            ...base,
+            theme: parsed.theme === "light" ? "light" : "dark",
+            ownerUnlocked: Boolean(parsed.ownerUnlocked),
+            ownerPin: typeof parsed.ownerPin === "string" && /^\d{4,8}$/.test(parsed.ownerPin.trim())
+              ? parsed.ownerPin.trim()
+              : DEFAULT_PIN,
+            activeTab,
+            coverType,
+            motionPreset,
+            hasCustomPfPhoto: hasPf,
+            birthday: sanitizeBirthday(parsed.birthday || base.birthday),
+            savedFestivals: Array.isArray(parsed.savedFestivals)
+              ? Array.from(new Set(parsed.savedFestivals.filter((x) => typeof x === "string" && x.trim())))
+              : base.savedFestivals.slice(),
+            profile: mergedProfile,
+            clips,
+            langMode,
+            hubMode: parsed.hubMode === "months" ? "months" : "festivals",
+            regionFilter: typeof parsed.regionFilter === "string" ? parsed.regionFilter : "all",
+            searchQuery: typeof parsed.searchQuery === "string" ? parsed.searchQuery : ""
+          };
+        } catch (_err) {
+          return base;
+        }
+      }
+
+      const state = createInitialState();
+
+      function persistState() {
+        try {
+          const snapshot = {
+            theme: state.theme,
+            ownerUnlocked: state.ownerUnlocked,
+            ownerPin: state.ownerPin,
+            activeTab: state.activeTab,
+            coverType: state.coverType,
+            motionPreset: state.motionPreset,
+            hasCustomPfPhoto: state.hasCustomPfPhoto,
+            birthday: state.birthday,
+            savedFestivals: state.savedFestivals,
+            profile: state.profile,
+            clips: state.clips,
+            langMode: state.langMode,
+            hubMode: state.hubMode,
+            regionFilter: state.regionFilter,
+            searchQuery: state.searchQuery
+          };
+          safeStorageSet(STORAGE_KEY, JSON.stringify(snapshot));
+        } catch (_err) {
+          // Ignore errors
+        }
+      }
+
+      /* =====================================================================
+         UI Helpers: Toast, Ripple, Safe Clipboard & Object URL Revocation
+         ===================================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toastBanner");
+        if (!el) return;
+        el.textContent = String(msg || "");
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove("show");
+        }, 2600);
+      }
+
+      function safeRevokeUrl(url) {
+        if (typeof url === "string" && url.startsWith("blob:")) {
+          try {
+            URL.revokeObjectURL(url);
+          } catch (_e) {
+            // Ignore revoke error
+          }
+        }
+      }
+
+      async function copyTextSafe(text) {
+        const value = String(text || "");
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            await navigator.clipboard.writeText(value);
+            return true;
+          }
+        } catch (_e) {
+          // Fallback to execCommand
+        }
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = value;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return Boolean(ok);
+        } catch (_e) {
+          return false;
+        }
+      }
+
+      // Ripple delegation ([data-ripple])
+      document.addEventListener("pointerdown", (e) => {
+        const target = e.target && e.target.closest ? e.target.closest("[data-ripple]") : null;
+        if (!target) return;
+        const rect = target.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = (e.clientX || rect.left + rect.width / 2) - rect.left - size / 2;
+        const y = (e.clientY || rect.top + rect.height / 2) - rect.top - size / 2;
+        const circle = document.createElement("span");
+        circle.className = "ripple-circle";
+        circle.style.width = `${size}px`;
+        circle.style.height = `${size}px`;
+        circle.style.left = `${x}px`;
+        circle.style.top = `${y}px`;
+        target.appendChild(circle);
+        setTimeout(() => {
+          if (circle.parentNode) circle.parentNode.removeChild(circle);
+        }, 600);
+      });
+
+      /* =====================================================================
+         Single-Video Playback & Gesture-Assisted Cover Video Audio Lifecycle
+         ===================================================================== */
+      let activeCoverPhotoUrl = null;
+      let activeCoverVideoUrl = null;
+      let coverSyncSequence = 0;
+      let pendingUnmuteGesture = false;
+
+      function pauseOtherVideos(exceptVideoEl) {
+        try {
+          document.querySelectorAll("video").forEach((vid) => {
+            if (vid !== exceptVideoEl) {
+              try {
+                vid.pause();
+                if (vid.id === "heroCoverVideo") {
+                  vid.muted = true;
+                }
+              } catch (_e) {
+                // Ignore
+              }
+            }
+          });
+        } catch (_e) {
+          // Ignore
+        }
+      }
+
+      function pauseAllVideosOnInactiveView() {
+        try {
+          document.querySelectorAll("video").forEach((vid) => {
+            try {
+              if (vid.id === "heroCoverVideo") {
+                vid.muted = true;
+              }
+              vid.pause();
+            } catch (_e) {
+              // Ignore
+            }
+          });
+        } catch (_e) {
+          // Ignore
+        }
+      }
+
+      function isAmbientCoverActiveContext() {
+        return state.activeTab === "profile" && !document.hidden && document.visibilityState === "visible";
+      }
+
+      function hasPlayingClip() {
+        return Array.from(document.querySelectorAll("#clipsGrid video")).some(
+          (v) => !v.paused && !v.ended
+        );
+      }
+
+      function restoreAmbientCoverIfIdle() {
+        const heroVid = document.getElementById("heroCoverVideo");
+        if (!heroVid || state.coverType !== "video") return;
+        if (!hasPlayingClip() && isAmbientCoverActiveContext()) {
+          applyCoverLifecycle();
+        }
+      }
+
+      async function tryUnmutedCoverPlayback(videoEl) {
+        if (!videoEl || !isAmbientCoverActiveContext() || hasPlayingClip()) return;
+        pauseOtherVideos(videoEl);
+        try {
+          videoEl.muted = false;
+          videoEl.volume = 1;
+          await videoEl.play();
+          pendingUnmuteGesture = false;
+        } catch (_unmutedErr) {
+          pendingUnmuteGesture = true;
+          try {
+            videoEl.muted = true;
+            await videoEl.play();
+          } catch (_mutedErr) {
+            // Ignore autoplay restriction until gesture
+          }
+        }
+      }
+
+      function applyCoverLifecycle() {
+        const videoEl = document.getElementById("heroCoverVideo");
+        if (!videoEl) return;
+
+        if (state.coverType !== "video") {
+          pendingUnmuteGesture = false;
+          videoEl.muted = true;
+          try { videoEl.pause(); } catch (_e) {}
+          return;
+        }
+
+        if (isAmbientCoverActiveContext() && !hasPlayingClip()) {
+          tryUnmutedCoverPlayback(videoEl);
+        } else {
+          videoEl.muted = true;
+          try { videoEl.pause(); } catch (_e) {}
+        }
+      }
+
+      async function syncCoverMedia() {
+        const seq = ++coverSyncSequence;
+        const motionEl = document.getElementById("heroMotionBg");
+        const photoEl = document.getElementById("heroCoverPhoto");
+        const videoEl = document.getElementById("heroCoverVideo");
+        if (!motionEl || !photoEl || !videoEl) return;
+
+        motionEl.className = `hero-motion-bg preset-${state.motionPreset}`;
+
+        if (state.coverType === "photo") {
+          const blob = await loadMediaBlob("cover_media");
+          if (seq !== coverSyncSequence) return;
+          if (blob) {
+            const nextUrl = URL.createObjectURL(blob);
+            const prevUrl = activeCoverPhotoUrl;
+            activeCoverPhotoUrl = nextUrl;
+            photoEl.src = nextUrl;
+            photoEl.classList.add("active");
+            videoEl.classList.remove("active");
+            videoEl.muted = true;
+            try { videoEl.pause(); } catch (_e) {}
+            safeRevokeUrl(prevUrl);
+            return;
+          }
+          state.coverType = "motion";
+        }
+
+        if (state.coverType === "video") {
+          const blob = await loadMediaBlob("cover_media");
+          if (seq !== coverSyncSequence) return;
+          if (blob) {
+            const nextUrl = URL.createObjectURL(blob);
+            const prevUrl = activeCoverVideoUrl;
+            activeCoverVideoUrl = nextUrl;
+            videoEl.src = nextUrl;
+            videoEl.loop = true;
+            videoEl.classList.add("active");
+            photoEl.classList.remove("active");
+            safeRevokeUrl(prevUrl);
+            applyCoverLifecycle();
+            return;
+          }
+          state.coverType = "motion";
+        }
+
+        photoEl.classList.remove("active");
+        photoEl.removeAttribute("src");
+        videoEl.classList.remove("active");
+        videoEl.muted = true;
+        try { videoEl.pause(); } catch (_e) {}
+        videoEl.removeAttribute("src");
+        safeRevokeUrl(activeCoverPhotoUrl);
+        safeRevokeUrl(activeCoverVideoUrl);
+        activeCoverPhotoUrl = null;
+        activeCoverVideoUrl = null;
+      }
+
+      /* =====================================================================
+         PF / Avatar Rendering with Sequence Guard & Safe Revocation
+         ===================================================================== */
+      let activePfUrl = null;
+      let pfSyncSequence = 0;
+
+      function computeInitials(nameStr) {
+        const parts = String(nameStr || "TH").trim().split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+        return String(nameStr || "TH").slice(0, 2).toUpperCase();
+      }
+
+      async function syncAvatar() {
+        const seq = ++pfSyncSequence;
+        const imgEl = document.getElementById("pfPhotoImg");
+        const fallbackEl = document.getElementById("pfFallback");
+        if (!imgEl || !fallbackEl) return;
+
+        fallbackEl.textContent = computeInitials(state.profile.name);
+        fallbackEl.className = state.profile.avatarPreset === "studio"
+          ? "avatar-fallback preset-studio"
+          : "avatar-fallback";
+
+        if (state.hasCustomPfPhoto && state.profile.avatarPreset === "custom") {
+          const blob = await loadMediaBlob("pf_photo");
+          if (seq !== pfSyncSequence) return;
+          if (blob) {
+            const nextUrl = URL.createObjectURL(blob);
+            const prevUrl = activePfUrl;
+            activePfUrl = nextUrl;
+            imgEl.src = nextUrl;
+            imgEl.classList.add("active");
+            fallbackEl.style.display = "none";
+            safeRevokeUrl(prevUrl);
+            return;
+          }
+        }
+
+        imgEl.classList.remove("active");
+        imgEl.removeAttribute("src");
+        fallbackEl.style.display = "flex";
+        safeRevokeUrl(activePfUrl);
+        activePfUrl = null;
+      }
+
+      /* =====================================================================
+         Robotic Digital Clock & Cooldowns (Birthday, 365 Days, Myanmar Era)
+         ===================================================================== */
+      let clockIntervalId = null;
+
+      function pad2(n) {
+        return String(Math.floor(n)).padStart(2, "0");
+      }
+
+      function formatDuration(msDiff) {
+        const totalSec = Math.max(0, Math.floor(msDiff / 1000));
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        return `${days}d ${pad2(hours)}h ${pad2(mins)}m ${pad2(secs)}s`;
+      }
+
+      function formatSlashBirthday(isoDate) {
+        const clean = sanitizeBirthday(isoDate);
+        const [y, m, d] = clean.split("-");
+        return `${d}/${m}/${y}`;
+      }
+
+      function getBirthdayCycle(now, isoDate) {
+        const [, mStr, dStr] = sanitizeBirthday(isoDate).split("-");
+        const monthIdx = Number(mStr) - 1;
+        const dayNum = Number(dStr);
+        let year = now.getFullYear();
+        let target = new Date(year, monthIdx, dayNum, 0, 0, 0, 0);
+        if (target.getTime() <= now.getTime()) {
+          year += 1;
+          target = new Date(year, monthIdx, dayNum, 0, 0, 0, 0);
+        }
+        const prev = new Date(target.getFullYear() - 1, monthIdx, dayNum, 0, 0, 0, 0);
+        const span = Math.max(1, target.getTime() - prev.getTime());
+        const pct = Math.min(100, Math.max(0, ((now.getTime() - prev.getTime()) / span) * 100));
+        return { target, pct };
+      }
+
+      function getMyanmarNewYearCycle(now) {
+        let year = now.getFullYear();
+        let target = new Date(year, 3, 16, 0, 0, 0, 0);
+        if (target.getTime() <= now.getTime()) {
+          year += 1;
+          target = new Date(year, 3, 16, 0, 0, 0, 0);
+        }
+        const prev = new Date(target.getFullYear() - 1, 3, 16, 0, 0, 0, 0);
+        const span = Math.max(1, target.getTime() - prev.getTime());
+        const pct = Math.min(100, Math.max(0, ((now.getTime() - prev.getTime()) / span) * 100));
+        const myanmarEraYear = year - 638;
+        return { target, pct, year, myanmarEraYear };
+      }
+
+      function setGlowMeter(barId, labelId, pct) {
+        const clamped = Math.min(100, Math.max(0, Number(pct) || 0));
+        const bar = document.getElementById(barId);
+        const lbl = document.getElementById(labelId);
+        if (bar) bar.style.width = `${clamped.toFixed(2)}%`;
+        if (lbl) lbl.textContent = `${clamped.toFixed(2)}%`;
+      }
+
+      function updateChronographAndCooldowns() {
+        const now = new Date();
+
+        // Robotic Digital Clock (HH:MM:SS.cs)
+        const h24 = now.getHours();
+        const mins = now.getMinutes();
+        const secs = now.getSeconds();
+        const cs = Math.floor(now.getMilliseconds() / 10);
+        const ampm = h24 >= 12 ? "PM" : "AM";
+
+        const digitsEl = document.getElementById("robotClockDigits");
+        if (digitsEl) {
+          digitsEl.innerHTML = `${pad2(h24)}<span class="hud-colon">:</span>${pad2(mins)}<span class="hud-colon">:</span>${pad2(secs)}<span class="robot-cs">.${pad2(cs)}</span>`;
+        }
+
+        const ampmEl = document.getElementById("hudAmPmBadge");
+        if (ampmEl) ampmEl.textContent = ampm;
+
+        const msToday = (h24 * 3600 + mins * 60 + secs) * 1000 + now.getMilliseconds();
+        const dayPct = (msToday / 86400000) * 100;
+        const dayProgTag = document.getElementById("hudDayProgressTag");
+        if (dayProgTag) dayProgTag.textContent = `24h Cycle: ${dayPct.toFixed(2)}%`;
+        setGlowMeter("clockGlowBar", "clockPctLabel", dayPct);
+
+        const dateEl = document.getElementById("hudDateVal");
+        if (dateEl) {
+          dateEl.textContent = now.toLocaleDateString(undefined, {
+            weekday: "short",
+            year: "numeric",
+            month: "short",
+            day: "numeric"
+          });
+        }
+
+        const startOfYear = new Date(now.getFullYear(), 0, 1);
+        const dayOfYear = Math.floor((now - startOfYear) / 86400000) + 1;
+        const doyEl = document.getElementById("hudDayOfYearVal");
+        if (doyEl) doyEl.textContent = `Day ${dayOfYear}`;
+
+        const tzEl = document.getElementById("hudTzVal");
+        if (tzEl) {
+          try {
+            tzEl.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || "Local";
+          } catch (_e) {
+            tzEl.textContent = "Local";
+          }
+        }
+
+        // 1. Birthday Cooldown (12/05/2003 default)
+        const bdayDisplay = formatSlashBirthday(state.birthday);
+        const bdayBadge = document.getElementById("birthdayBadge");
+        if (bdayBadge) bdayBadge.textContent = `Birthday: ${bdayDisplay}`;
+        const bdayTargetLabel = document.getElementById("bdayTargetLabel");
+        if (bdayTargetLabel) bdayTargetLabel.textContent = `Target: ${bdayDisplay}`;
+
+        const bdayInfo = getBirthdayCycle(now, state.birthday);
+        const bdayClockEl = document.getElementById("bdayCountdownVal");
+        if (bdayClockEl) bdayClockEl.textContent = formatDuration(bdayInfo.target.getTime() - now.getTime());
+        setGlowMeter("bdayGlowBar", "bdayPctLabel", bdayInfo.pct);
+
+        // 2. 365 Days Cooldown
+        const ms365 = 365 * 86400000;
+        const pos365 = now.getTime() % ms365;
+        const rem365 = ms365 - pos365;
+        const pct365 = (pos365 / ms365) * 100;
+        const d365El = document.getElementById("days365CountdownVal");
+        if (d365El) d365El.textContent = formatDuration(rem365);
+        setGlowMeter("days365GlowBar", "days365PctLabel", pct365);
+
+        // 3. Myanmar Era Cooldown
+        const mmInfo = getMyanmarNewYearCycle(now);
+        const mmLabelEl = document.getElementById("mmEraTargetLabel");
+        if (mmLabelEl) mmLabelEl.textContent = `${mmInfo.myanmarEraYear} Myanmar Era • Apr 16, ${mmInfo.year}`;
+        const mmClockEl = document.getElementById("mmEraCountdownVal");
+        if (mmClockEl) mmClockEl.textContent = formatDuration(mmInfo.target.getTime() - now.getTime());
+        setGlowMeter("mmEraGlowBar", "mmEraPctLabel", mmInfo.pct);
+      }
+
+      function startClockLoop() {
+        if (clockIntervalId !== null) {
+          clearInterval(clockIntervalId);
+          clockIntervalId = null;
+        }
+        updateChronographAndCooldowns();
+        clockIntervalId = setInterval(updateChronographAndCooldowns, 50);
+      }
+
+      /* =====================================================================
+         Multi-Video Clips Rendering & Single-Video Enforcement
+         ===================================================================== */
+      const activeClipUrls = new Map();
+      let clipsSyncSequence = 0;
+
+      async function renderClipsGrid() {
+        const seq = ++clipsSyncSequence;
+        const grid = document.getElementById("clipsGrid");
+        if (!grid) return;
+
+        // Keep only URLs for clips that were removed or being replaced during this sync
+        const keepIds = new Set(state.clips.map((c) => c.id));
+        const previousUrls = new Map(activeClipUrls);
+        activeClipUrls.clear();
+
+        if (!state.clips.length) {
+          previousUrls.forEach((url) => safeRevokeUrl(url));
+          grid.innerHTML = `<p class="muted" style="font-size:0.88rem;">No video clips uploaded yet.</p>`;
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        for (const clip of state.clips) {
+          const blob = await loadMediaBlob(clip.mediaKey);
+          if (seq !== clipsSyncSequence) {
+            // If aborted, revoke any URLs created for this stale run
+            activeClipUrls.forEach((url) => safeRevokeUrl(url));
+            return;
+          }
+
+          const card = document.createElement("article");
+          card.className = "clip-card";
+
+          const vid = document.createElement("video");
+          vid.controls = true;
+          vid.preload = "metadata";
+          vid.addEventListener("play", () => pauseOtherVideos(vid));
+          vid.addEventListener("pause", restoreAmbientCoverIfIdle);
+          vid.addEventListener("ended", restoreAmbientCoverIfIdle);
+
+          if (blob) {
+            const url = URL.createObjectURL(blob);
+            activeClipUrls.set(clip.id, url);
+            vid.src = url;
+          }
+
+          const body = document.createElement("div");
+          body.className = "clip-body";
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "clip-title";
+          titleEl.textContent = clip.name;
+          body.appendChild(titleEl);
+
+          if (state.ownerUnlocked) {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn danger";
+            delBtn.setAttribute("data-ripple", "");
+            delBtn.textContent = "Delete";
+            delBtn.addEventListener("click", async () => {
+              const removedUrl = activeClipUrls.get(clip.id);
+              state.clips = state.clips.filter((c) => c.id !== clip.id);
+              persistState();
+              await deleteMediaBlob(clip.mediaKey);
+              safeRevokeUrl(removedUrl);
+              renderClipsGrid();
+              showToast("Clip deleted");
+            });
+            body.appendChild(delBtn);
+          }
+
+          card.appendChild(vid);
+          card.appendChild(body);
+          frag.appendChild(card);
+        }
+
+        if (seq === clipsSyncSequence) {
+          grid.innerHTML = "";
+          grid.appendChild(frag);
+          previousUrls.forEach((url, id) => {
+            if (!keepIds.has(id) || activeClipUrls.get(id) !== url) {
+              safeRevokeUrl(url);
+            }
+          });
+        }
+      }
+
+      /* =====================================================================
+         Bilingual Knowledge Hub (World Festivals & 12 Months)
+         ===================================================================== */
+      function renderKnowledgeHub() {
+        const grid = document.getElementById("hubGrid");
+        const tabFest = document.getElementById("hubTabFestivals");
+        const tabMonths = document.getElementById("hubTabMonths");
+        const regionRow = document.getElementById("regionPillsRow");
+        const searchInput = document.getElementById("hubSearchInput");
+        if (!grid) return;
+
+        document.querySelectorAll("[data-lang-mode]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-lang-mode") === state.langMode);
+        });
+
+        if (tabFest) tabFest.classList.toggle("active", state.hubMode === "festivals");
+        if (tabMonths) tabMonths.classList.toggle("active", state.hubMode === "months");
+        if (regionRow) regionRow.style.display = state.hubMode === "festivals" ? "flex" : "none";
+        if (searchInput && searchInput.value !== state.searchQuery) {
+          searchInput.value = state.searchQuery;
+        }
+
+        regionRow?.querySelectorAll("[data-region]").forEach((pill) => {
+          pill.classList.toggle("active", pill.getAttribute("data-region") === state.regionFilter);
+        });
+
+        const showEn = state.langMode === "bilingual" || state.langMode === "en";
+        const showMm = state.langMode === "bilingual" || state.langMode === "mm";
+        const q = (state.searchQuery || "").trim().toLowerCase();
+        grid.innerHTML = "";
+
+        if (state.hubMode === "months") {
+          const matches = TWELVE_MONTHS.filter((m) => {
+            if (!q) return true;
+            return (
+              m.num.includes(q) ||
+              m.en.toLowerCase().includes(q) ||
+              m.mm.toLowerCase().includes(q) ||
+              m.mmLunar.toLowerCase().includes(q) ||
+              m.noteEn.toLowerCase().includes(q) ||
+              m.noteMm.toLowerCase().includes(q)
+            );
+          });
+
+          if (!matches.length) {
+            grid.innerHTML = `<p class="muted">No matching months found.</p>`;
+            return;
+          }
+
+          matches.forEach((m) => {
+            const card = document.createElement("div");
+            card.className = "hub-card";
+            card.innerHTML = `
+              <div>
+                <div class="kicker">Month ${m.num} • ${m.mmLunar}</div>
+                ${showEn ? `<div class="hub-title-en">${m.en}</div>` : ""}
+                ${showMm ? `<div class="hub-title-mm">${m.mm}</div>` : ""}
+                ${showEn ? `<p class="hub-desc" style="margin-top:8px;">${m.noteEn}</p>` : ""}
+                ${showMm ? `<p class="hub-desc" style="margin-top:4px;">${m.noteMm}</p>` : ""}
+              </div>
+            `;
+            grid.appendChild(card);
+          });
+          return;
+        }
+
+        const filteredFestivals = WORLD_FESTIVALS.filter((f) => {
+          const isSaved = state.savedFestivals.includes(f.id);
+          if (state.regionFilter === "saved" && !isSaved) return false;
+          if (state.regionFilter !== "all" && state.regionFilter !== "saved" && f.region !== state.regionFilter) {
+            return false;
+          }
+          if (!q) return true;
+          return (
+            f.en.toLowerCase().includes(q) ||
+            f.mm.toLowerCase().includes(q) ||
+            f.when.toLowerCase().includes(q) ||
+            f.descEn.toLowerCase().includes(q) ||
+            f.descMm.toLowerCase().includes(q) ||
+            f.noteEn.toLowerCase().includes(q) ||
+            f.noteMm.toLowerCase().includes(q)
+          );
+        });
+
+        if (!filteredFestivals.length) {
+          grid.innerHTML = `<p class="muted">No matching festivals found.</p>`;
+          return;
+        }
+
+        filteredFestivals.forEach((f) => {
+          const saved = state.savedFestivals.includes(f.id);
+          const card = document.createElement("div");
+          card.className = "hub-card";
+
+          const top = document.createElement("div");
+          top.className = "hub-card-top";
+
+          const titles = document.createElement("div");
+          titles.innerHTML = `
+            <div class="kicker">${f.when}</div>
+            ${showEn ? `<div class="hub-title-en">${f.en}</div>` : ""}
+            ${showMm ? `<div class="hub-title-mm">${f.mm}</div>` : ""}
+          `;
+
+          const bmBtn = document.createElement("button");
+          bmBtn.type = "button";
+          bmBtn.className = `bookmark-btn ${saved ? "saved" : ""}`;
+          bmBtn.textContent = saved ? "★ Saved" : "☆ Save";
+          bmBtn.addEventListener("click", () => {
+            if (state.savedFestivals.includes(f.id)) {
+              state.savedFestivals = state.savedFestivals.filter((id) => id !== f.id);
+              showToast("Removed from saved");
+            } else {
+              state.savedFestivals.push(f.id);
+              showToast("Saved festival");
+            }
+            persistState();
+            renderKnowledgeHub();
+          });
+
+          top.appendChild(titles);
+          top.appendChild(bmBtn);
+
+          const desc = document.createElement("div");
+          desc.innerHTML = `
+            ${showEn ? `<p class="hub-desc">${f.descEn}</p>` : ""}
+            ${showMm ? `<p class="hub-desc" style="margin-top:4px;">${f.descMm}</p>` : ""}
+            ${showEn ? `<p class="hub-desc" style="margin-top:6px; font-size:0.78rem;">${f.noteEn}</p>` : ""}
+            ${showMm ? `<p class="hub-desc" style="margin-top:3px; font-size:0.78rem;">${f.noteMm}</p>` : ""}
+          `;
+
+          card.appendChild(top);
+          card.appendChild(desc);
+          grid.appendChild(card);
+        });
+      }
+
+      /* =====================================================================
+         Profile, Theme, Navigation & Publish / Backup Controls
+         ===================================================================== */
+      function syncProfileAndEditFields() {
+        const nameEl = document.getElementById("displayName");
+        const handleEl = document.getElementById("displayHandle");
+        const emailEl = document.getElementById("displayEmail");
+        const tgEl = document.getElementById("displayTelegram");
+        const mottoEl = document.getElementById("displayMotto");
+        const cvEl = document.getElementById("displayCvSummary");
+
+        if (nameEl) nameEl.textContent = state.profile.name;
+        if (handleEl) handleEl.textContent = state.profile.handle;
+        if (emailEl) emailEl.textContent = state.profile.email;
+        if (tgEl) tgEl.textContent = state.profile.telegram;
+        if (mottoEl) mottoEl.textContent = state.profile.motto;
+        if (cvEl) cvEl.textContent = state.profile.cvSummary;
+
+        const eName = document.getElementById("editName");
+        const eHandle = document.getElementById("editHandle");
+        const eEmail = document.getElementById("editEmail");
+        const eTg = document.getElementById("editTelegram");
+        const eMotto = document.getElementById("editMotto");
+        const eBday = document.getElementById("editBirthday");
+        const eMotion = document.getElementById("editMotionPreset");
+        const eAvatar = document.getElementById("editAvatarPreset");
+        const eCv = document.getElementById("editCvSummary");
+
+        if (eName) eName.value = state.profile.name;
+        if (eHandle) eHandle.value = state.profile.handle;
+        if (eEmail) eEmail.value = state.profile.email;
+        if (eTg) eTg.value = state.profile.telegram;
+        if (eMotto) eMotto.value = state.profile.motto;
+        if (eBday) eBday.value = sanitizeBirthday(state.birthday);
+        if (eMotion) eMotion.value = state.motionPreset;
+        if (eAvatar) eAvatar.value = state.profile.avatarPreset;
+        if (eCv) eCv.value = state.profile.cvSummary;
+      }
+
+      function applyThemeAndAuth() {
+        document.documentElement.setAttribute("data-theme", state.theme === "light" ? "light" : "dark");
+        document.body.classList.toggle("is-owner", Boolean(state.ownerUnlocked));
+
+        const authBtn = document.getElementById("ownerAuthBtn");
+        if (authBtn) {
+          authBtn.textContent = state.ownerUnlocked ? "Lock Owner" : "Unlock Owner";
+        }
+      }
+
+      function switchView(viewName) {
+        if (!["profile", "library", "knowledge"].includes(viewName)) return;
+        state.activeTab = viewName;
+        persistState();
+
+        document.querySelectorAll(".nav-tab").forEach((tab) => {
+          tab.classList.toggle("active", tab.getAttribute("data-view") === viewName);
+        });
+
+        document.querySelectorAll(".view-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === `view-${viewName}`);
+        });
+
+        if (viewName === "profile") {
+          pauseOtherVideos(document.getElementById("heroCoverVideo"));
+          applyCoverLifecycle();
+        } else if (viewName === "library") {
+          pauseAllVideosOnInactiveView();
+          renderClipsGrid();
+        } else if (viewName === "knowledge") {
+          pauseAllVideosOnInactiveView();
+          renderKnowledgeHub();
+        }
+      }
+
+      function serializeSafeJsonForScript(obj) {
+        return JSON.stringify(obj, null, 2)
+          .replace(/</g, "\\u003c")
+          .replace(/>/g, "\\u003e")
+          .replace(/&/g, "\\u0026")
+          .replace(/\u2028/g, "\\u2028")
+          .replace(/\u2029/g, "\\u2029");
+      }
+
+      function replaceBetweenMarkers(sourceHtml, startMarker, endMarker, replacementBlock) {
+        const sIdx = sourceHtml.indexOf(startMarker);
+        const eIdx = sourceHtml.indexOf(endMarker);
+        if (sIdx !== -1 && eIdx !== -1 && eIdx >= sIdx) {
+          const afterEnd = eIdx + endMarker.length;
+          return sourceHtml.slice(0, sIdx) + replacementBlock + sourceHtml.slice(afterEnd);
+        }
+        return sourceHtml;
+      }
+
+      function buildEmbedBlock() {
+        const snap = sanitizeSnapshot({
+          birthday: state.birthday,
+          motionPreset: state.motionPreset,
+          savedFestivals: state.savedFestivals,
+          profile: {
+            ...state.profile,
+            avatarPreset: state.profile.avatarPreset === "custom" && !state.hasCustomPfPhoto
+              ? "initials"
+              : state.profile.avatarPreset
+          }
+        });
+        return `${EMBED_START_MARKER}\n      window.__EMBEDDED_PUBLIC_STATE__ = ${serializeSafeJsonForScript(snap)};\n      ${EMBED_END_MARKER}`;
+      }
+
+      function downloadPublishedHtml() {
+        try {
+          const docEl = document.documentElement;
+          if (!docEl) return;
+          let htmlStr = "<!DOCTYPE html>\n" + docEl.outerHTML;
+          htmlStr = replaceBetweenMarkers(htmlStr, EMBED_START_MARKER, EMBED_END_MARKER, buildEmbedBlock());
+
+          htmlStr = htmlStr.replace(/\s*class="[^"]*"/i, (m) => {
+            const inner = m.slice(8, -1).split(/\s+/).filter((c) => c && c !== "is-owner");
+            return inner.length ? ` class="${inner.join(" ")}"` : "";
+          });
+
+          const blob = new Blob([htmlStr], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "index.html";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => safeRevokeUrl(url), 1200);
+          showToast("Downloaded Personal Hub index.html with embedded public snapshot");
+        } catch (_err) {
+          showToast("Could not export published HTML");
+        }
+      }
+
+      /* =====================================================================
+         PIN Modal Handling (Never renders PIN on screen)
+         ===================================================================== */
+      function openPinModal() {
+        const modal = document.getElementById("pinModal");
+        const input = document.getElementById("pinEntryInput");
+        const errEl = document.getElementById("pinModalError");
+        if (errEl) errEl.textContent = "";
+        if (input) input.value = "";
+        if (modal) modal.classList.add("open");
+        setTimeout(() => input && input.focus(), 40);
+      }
+
+      function closePinModal() {
+        const modal = document.getElementById("pinModal");
+        const input = document.getElementById("pinEntryInput");
+        const errEl = document.getElementById("pinModalError");
+        if (input) input.value = "";
+        if (errEl) errEl.textContent = "";
+        if (modal) modal.classList.remove("open");
+      }
+
+      function submitPinEntry() {
+        const input = document.getElementById("pinEntryInput");
+        const errEl = document.getElementById("pinModalError");
+        const entered = String(input ? input.value : "").trim();
+        if (entered === state.ownerPin) {
+          state.ownerUnlocked = true;
+          persistState();
+          applyThemeAndAuth();
+          syncProfileAndEditFields();
+          renderClipsGrid();
+          closePinModal();
+          showToast("Owner Edit Mode unlocked");
+        } else {
+          if (input) input.value = "";
+          if (errEl) errEl.textContent = "Invalid PIN. Please try again.";
+        }
+      }
+
+      /* =====================================================================
+         Event Listeners & Startup
+         ===================================================================== */
+      function bindEvents() {
+        document.querySelectorAll(".nav-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            switchView(tab.getAttribute("data-view"));
+          });
+        });
+
+        document.getElementById("themeToggleBtn")?.addEventListener("click", () => {
+          state.theme = state.theme === "dark" ? "light" : "dark";
+          persistState();
+          applyThemeAndAuth();
+          showToast(`Switched to ${state.theme} theme`);
+        });
+
+        document.getElementById("copyCvBtn")?.addEventListener("click", async () => {
+          const text = `${state.profile.name} (${state.profile.handle}) — ${state.profile.cvSummary}`;
+          const ok = await copyTextSafe(text);
+          showToast(ok ? "CV summary copied" : "Copy failed");
+        });
+
+        document.getElementById("ownerAuthBtn")?.addEventListener("click", () => {
+          if (state.ownerUnlocked) {
+            state.ownerUnlocked = false;
+            persistState();
+            applyThemeAndAuth();
+            renderClipsGrid();
+            showToast("Owner locked");
+          } else {
+            openPinModal();
+          }
+        });
+
+        document.getElementById("cancelPinBtn")?.addEventListener("click", closePinModal);
+        document.getElementById("confirmPinBtn")?.addEventListener("click", submitPinEntry);
+        document.getElementById("pinEntryInput")?.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            submitPinEntry();
+          } else if (e.key === "Escape") {
+            closePinModal();
+          }
+        });
+
+        document.getElementById("saveProfileBtn")?.addEventListener("click", async () => {
+          const nameVal = document.getElementById("editName")?.value.trim();
+          const handleVal = document.getElementById("editHandle")?.value.trim();
+          const emailVal = document.getElementById("editEmail")?.value.trim();
+          const tgVal = document.getElementById("editTelegram")?.value.trim();
+          const mottoVal = document.getElementById("editMotto")?.value ?? "";
+          const bdayVal = document.getElementById("editBirthday")?.value || DEFAULT_BIRTHDAY;
+          const motionVal = document.getElementById("editMotionPreset")?.value || "cinematic";
+          const avatarVal = document.getElementById("editAvatarPreset")?.value || "initials";
+          const cvVal = document.getElementById("editCvSummary")?.value ?? "";
+
+          state.profile.name = nameVal || state.profile.name;
+          state.profile.handle = handleVal || state.profile.handle;
+          state.profile.email = emailVal;
+          state.profile.telegram = tgVal;
+          state.profile.motto = mottoVal;
+          state.profile.avatarPreset = avatarVal === "custom" && !state.hasCustomPfPhoto ? "initials" : avatarVal;
+          state.profile.cvSummary = cvVal;
+          state.birthday = sanitizeBirthday(bdayVal);
+          state.motionPreset = motionVal;
+
+          persistState();
+          syncProfileAndEditFields();
+          await syncAvatar();
+          await syncCoverMedia();
+          updateChronographAndCooldowns();
+          showToast("Profile & CV saved");
+        });
+
+        document.getElementById("pfPhotoInput")?.addEventListener("change", async (e) => {
+          const file = e.target && e.target.files && e.target.files[0];
+          e.target.value = "";
+          if (!file) return;
+          await saveMediaBlob("pf_photo", file);
+          state.hasCustomPfPhoto = true;
+          state.profile.avatarPreset = "custom";
+          persistState();
+          syncProfileAndEditFields();
+          await syncAvatar();
+          showToast("PF photo updated");
+        });
+
+        document.getElementById("removePfPhotoBtn")?.addEventListener("click", async () => {
+          state.hasCustomPfPhoto = false;
+          if (state.profile.avatarPreset === "custom") {
+            state.profile.avatarPreset = "initials";
+          }
+          persistState();
+          await deleteMediaBlob("pf_photo");
+          syncProfileAndEditFields();
+          await syncAvatar();
+          showToast("PF photo removed");
+        });
+
+        document.getElementById("coverVideoInput")?.addEventListener("change", async (e) => {
+          const file = e.target && e.target.files && e.target.files[0];
+          e.target.value = "";
+          if (!file) return;
+          await saveMediaBlob("cover_media", file);
+          state.coverType = "video";
+          persistState();
+          await syncCoverMedia();
+          const vid = document.getElementById("heroCoverVideo");
+          if (vid && isAmbientCoverActiveContext()) {
+            await tryUnmutedCoverPlayback(vid);
+          }
+          showToast("Cover video set");
+        });
+
+        document.getElementById("coverPhotoInput")?.addEventListener("change", async (e) => {
+          const file = e.target && e.target.files && e.target.files[0];
+          e.target.value = "";
+          if (!file) return;
+          await saveMediaBlob("cover_media", file);
+          state.coverType = "photo";
+          persistState();
+          await syncCoverMedia();
+          showToast("Cover photo set");
+        });
+
+        document.getElementById("clearCoverMediaBtn")?.addEventListener("click", async () => {
+          state.coverType = "motion";
+          persistState();
+          await deleteMediaBlob("cover_media");
+          await syncCoverMedia();
+          showToast("Cover media cleared");
+        });
+
+        document.getElementById("updatePinBtn")?.addEventListener("click", () => {
+          const pinInput = document.getElementById("newOwnerPinInput");
+          const rawPin = String(pinInput ? pinInput.value : "").trim();
+          if (!/^\d{4,8}$/.test(rawPin)) {
+            showToast("PIN must be 4 to 8 digits");
+            return;
+          }
+          state.ownerPin = rawPin;
+          if (pinInput) pinInput.value = "";
+          persistState();
+          showToast("Owner PIN updated");
+        });
+
+        document.getElementById("downloadPublishedHtmlBtn")?.addEventListener("click", downloadPublishedHtml);
+
+        document.getElementById("copyEmbedSnippetBtn")?.addEventListener("click", async () => {
+          const ok = await copyTextSafe(buildEmbedBlock());
+          showToast(ok ? "Embed snippet copied" : "Copy failed");
+        });
+
+        document.getElementById("exportJsonBtn")?.addEventListener("click", () => {
+          const payload = {
+            version: 1,
+            studio: "Personal Hub",
+            exportedAt: new Date().toISOString(),
+            ...sanitizeSnapshot(state)
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "personal-hub-backup.json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => safeRevokeUrl(url), 1200);
+          showToast("Personal Hub backup JSON exported");
+        });
+
+        document.getElementById("importJsonInput")?.addEventListener("change", async (e) => {
+          const file = e.target && e.target.files && e.target.files[0];
+          e.target.value = "";
+          if (!file) return;
+          try {
+            const text = await file.text();
+            const parsed = JSON.parse(text);
+            const clean = sanitizeSnapshot(parsed);
+            state.birthday = clean.birthday;
+            state.motionPreset = clean.motionPreset;
+            state.savedFestivals = clean.savedFestivals;
+            state.profile = {
+              ...state.profile,
+              ...clean.profile,
+              avatarPreset: clean.profile.avatarPreset === "custom" && !state.hasCustomPfPhoto
+                ? "initials"
+                : clean.profile.avatarPreset
+            };
+            persistState();
+            syncProfileAndEditFields();
+            await syncAvatar();
+            await syncCoverMedia();
+            updateChronographAndCooldowns();
+            renderKnowledgeHub();
+            showToast("Backup JSON imported");
+          } catch (_err) {
+            showToast("Invalid JSON backup file");
+          }
+        });
+
+        document.getElementById("multiClipsInput")?.addEventListener("change", async (e) => {
+          const files = Array.from((e.target && e.target.files) || []);
+          e.target.value = "";
+          if (!files.length) return;
+
+          let maxId = state.clips.reduce((acc, c) => Math.max(acc, Number(c.id) || 0), 0);
+          for (const file of files) {
+            maxId += 1;
+            const mediaKey = `clip_video_${maxId}`;
+            await saveMediaBlob(mediaKey, file);
+            state.clips.push({
+              id: maxId,
+              name: file.name || `Clip #${maxId}`,
+              mediaKey
+            });
+          }
+          persistState();
+          await renderClipsGrid();
+          showToast(`Added ${files.length} video clip(s)`);
+        });
+
+        document.querySelectorAll("[data-lang-mode]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const nextLang = btn.getAttribute("data-lang-mode");
+            if (["bilingual", "en", "mm"].includes(nextLang)) {
+              state.langMode = nextLang;
+              persistState();
+              renderKnowledgeHub();
+            }
+          });
+        });
+
+        document.getElementById("hubTabFestivals")?.addEventListener("click", () => {
+          state.hubMode = "festivals";
+          persistState();
+          renderKnowledgeHub();
+        });
+
+        document.getElementById("hubTabMonths")?.addEventListener("click", () => {
+          state.hubMode = "months";
+          persistState();
+          renderKnowledgeHub();
+        });
+
+        document.getElementById("regionPillsRow")?.addEventListener("click", (e) => {
+          const pill = e.target && e.target.closest ? e.target.closest("[data-region]") : null;
+          if (!pill) return;
+          state.regionFilter = pill.getAttribute("data-region") || "all";
+          persistState();
+          renderKnowledgeHub();
+        });
+
+        document.getElementById("hubSearchInput")?.addEventListener("input", (e) => {
+          state.searchQuery = e.target ? e.target.value : "";
+          persistState();
+          renderKnowledgeHub();
+        });
+
+        // Unlock sound automatically on the next user gesture if initial unmuted autoplay was blocked
+        const onUserGestureUnlockSound = () => {
+          if (!pendingUnmuteGesture) return;
+          if (state.coverType === "video" && isAmbientCoverActiveContext() && !hasPlayingClip()) {
+            const vid = document.getElementById("heroCoverVideo");
+            if (vid) {
+              tryUnmutedCoverPlayback(vid);
+            }
+          }
+        };
+
+        document.addEventListener("pointerdown", onUserGestureUnlockSound, { passive: true });
+        document.addEventListener("keydown", onUserGestureUnlockSound, { passive: true });
+        document.addEventListener("touchstart", onUserGestureUnlockSound, { passive: true });
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden || document.visibilityState !== "visible") {
+            pauseAllVideosOnInactiveView();
+          } else if (state.activeTab === "profile") {
+            applyCoverLifecycle();
+          }
+        });
+
+        window.addEventListener("focus", () => {
+          if (state.activeTab === "profile") {
+            applyCoverLifecycle();
+          }
+        });
+
+        window.addEventListener("blur", () => {
+          pauseAllVideosOnInactiveView();
+        });
+      }
+
+      function runIntroSequence() {
+        const overlay = document.getElementById("introOverlay");
+        if (!overlay) return;
+
+        // Clean up any leftover exit state from a prior snapshot export
+        overlay.classList.remove("intro-exit", "intro-done");
+
+        const finishIntro = () => {
+          overlay.classList.add("intro-exit");
+          setTimeout(() => {
+            overlay.classList.add("intro-done");
+          }, 680);
+        };
+
+        // Total intro duration is 3.5s (3500ms)
+        setTimeout(finishIntro, 3500);
+      }
+
+      async function init() {
+        runIntroSequence();
+        applyThemeAndAuth();
+        syncProfileAndEditFields();
+        switchView(state.activeTab);
+        startClockLoop();
+        await syncAvatar();
+        await syncCoverMedia();
+        renderKnowledgeHub();
+        bindEvents();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
+
