@@ -2380,19 +2380,16 @@
         if (state.coverType === "video") {
           const blob = await loadMediaBlob("cover_media");
           if (seq !== coverSyncSequence) return;
-          if (blob) {
-            const nextUrl = URL.createObjectURL(blob);
-            const prevUrl = activeCoverVideoUrl;
-            activeCoverVideoUrl = nextUrl;
-            videoEl.src = nextUrl;
-            videoEl.loop = true;
-            videoEl.classList.add("active");
-            photoEl.classList.remove("active");
-            safeRevokeUrl(prevUrl);
-            applyCoverLifecycle();
-            return;
-          }
-          state.coverType = "motion";
+          const prevUrl = activeCoverVideoUrl;
+          const nextUrl = blob ? URL.createObjectURL(blob) : "./cover.mp4";
+          activeCoverVideoUrl = nextUrl;
+          videoEl.src = nextUrl;
+          videoEl.loop = true;
+          videoEl.classList.add("active");
+          photoEl.classList.remove("active");
+          if (blob) safeRevokeUrl(prevUrl);
+          applyCoverLifecycle();
+          return;
         }
 
         photoEl.classList.remove("active");
