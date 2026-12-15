@@ -2445,11 +2445,17 @@
           }
         }
 
-        imgEl.classList.remove("active");
-        imgEl.removeAttribute("src");
-        fallbackEl.style.display = "flex";
         safeRevokeUrl(activePfUrl);
         activePfUrl = null;
+        imgEl.onerror = () => {
+          imgEl.onerror = null;
+          imgEl.classList.remove("active");
+          imgEl.removeAttribute("src");
+          fallbackEl.style.display = "flex";
+        };
+        imgEl.src = "./pf.jpg";
+        imgEl.classList.add("active");
+        fallbackEl.style.display = "none";
       }
 
       /* =====================================================================
