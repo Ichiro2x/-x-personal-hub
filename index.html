@@ -2394,8 +2394,13 @@
 
         photoEl.classList.remove("active");
         photoEl.removeAttribute("src");
-        videoEl.classList.remove("active");
+        const fallbackUrl = "./cover.mp4";
+        activeCoverVideoUrl = fallbackUrl;
+        videoEl.src = fallbackUrl;
+        videoEl.loop = true;
         videoEl.muted = true;
+        videoEl.classList.add("active");
+        videoEl.play().catch(() => {});
         try { videoEl.pause(); } catch (_e) {}
         videoEl.removeAttribute("src");
         safeRevokeUrl(activeCoverPhotoUrl);
