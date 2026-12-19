@@ -3588,6 +3588,36 @@
     renderPinnedHighlights();
   }
 })();
+
+(function(){
+  // ich-deep-link-sync
+  function activateViewFromHash() {
+    const rawHash = (window.location.hash || "").replace(/^#/, "").trim();
+    if (!rawHash) return;
+    const viewId = rawHash.startsWith("view-") ? rawHash : `view-${rawHash}`;
+    const panel = document.getElementById(viewId);
+    if (!panel || !panel.classList.contains("view-panel")) return;
+    document.querySelectorAll(".view-panel").forEach((el) => el.classList.remove("active"));
+    panel.classList.add("active");
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  document.addEventListener("click", (e) => {
+    const pinnedBtn = e.target.closest(".pinned-card");
+    if (pinnedBtn) {
+      const title = (pinnedBtn.querySelector(".pinned-title")?.textContent || "").toLowerCase();
+      if (title.includes("video")) history.replaceState(null, "", "#view-library");
+      else if (title.includes("knowledge")) history.replaceState(null, "", "#view-knowledge");
+    }
+  });
+
+  window.addEventListener("hashchange", activateViewFromHash);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", activateViewFromHash);
+  } else {
+    activateViewFromHash();
+  }
+})();
 </script>
 
   </body>
