@@ -1352,6 +1352,9 @@
 .pinned-card:hover{border-color:rgba(255,255,255,.38)}
 .pinned-tag{font-size:.72rem;opacity:.75}
 .pinned-title{font-weight:600;font-size:.92rem}
+
+.pinned-card-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ich-copy-link-btn{padding:4px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:inherit;font-size:.72rem;cursor:pointer}
 </style>
 
     <!-- GA4_PERSONAL_HUB -->
@@ -3620,6 +3623,8 @@
 })();
 </script>
 
-  </body>
+  
+<script>(function(){if(window.__ichCopyInit)return;window.__ichCopyInit=1;function addCopy(){document.querySelectorAll("#pinned-grid .pinned-card").forEach(c=>{if(c.dataset.copyEnhanced)return;const t=(c.querySelector(".pinned-title")?.textContent||"").toLowerCase();const h=t.includes("video")?"#view-library":t.includes("knowledge")?"#view-knowledge":"";if(!h)return;c.dataset.copyEnhanced="1";const b=document.createElement("span");b.className="ich-copy-link-btn";b.textContent="Copy Link";b.onclick=async e=>{e.preventDefault();e.stopPropagation();const u=location.origin+location.pathname+h;try{await navigator.clipboard.writeText(u)}catch(_){const ta=document.createElement("textarea");ta.value=u;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}b.textContent="Copied!";setTimeout(()=>b.textContent="Copy Link",1500)};const tag=c.querySelector(".pinned-tag");const row=document.createElement("div");row.className="pinned-card-row";if(tag)row.appendChild(tag);row.appendChild(b);c.prepend(row)})}addCopy();setTimeout(addCopy,300)})();</script>
+</body>
 </html>
 
