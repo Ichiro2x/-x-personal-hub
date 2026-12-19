@@ -1393,6 +1393,7 @@
           <img id="heroCoverPhoto" class="hero-media-layer" alt="" />
           <video id="heroCoverVideo" class="hero-media-layer" autoplay loop playsinline></video>
           <div class="hero-vignette"></div>
+          <button type="button" id="coverSoundBtn" aria-label="Toggle cover video sound" style="position:absolute;right:12px;bottom:12px;z-index:6;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(15,23,42,.72);color:#fff;font-size:12px;cursor:pointer;">Muted</button>
         </div>
 
         <!-- Centered Overlapping PF Avatar + Profile Info + CV Summary -->
@@ -3340,6 +3341,38 @@
       }
     })();
   </script>
+<script>
+(function () {
+  const videoEl = document.getElementById("heroCoverVideo");
+  const btn = document.getElementById("coverSoundBtn");
+  if (!videoEl || !btn) return;
+
+  const syncLabel = () => {
+    btn.textContent = videoEl.muted ? "Muted" : "Sound On";
+  };
+
+  videoEl.muted = true;
+  syncLabel();
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    videoEl.muted = !videoEl.muted;
+    if (!videoEl.muted) {
+      videoEl.play().catch(() => {});
+    }
+    syncLabel();
+  });
+
+  const onFirstTap = () => {
+    if (videoEl.muted) {
+      videoEl.muted = false;
+      videoEl.play().catch(() => {});
+      syncLabel();
+    }
+  };
+  document.addEventListener("pointerdown", onFirstTap, { once: true });
+})();
+</script>
 </body>
 </html>
 
