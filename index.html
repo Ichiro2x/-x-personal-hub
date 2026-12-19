@@ -2626,13 +2626,102 @@
 
         if (!state.clips.length) {
       previousUrls.forEach((url) => safeRevokeUrl(url));
+      
+      // OWNER_PUBLIC_CLIP_CONTROLS_V2
+      const PUB_OVERRIDE_KEY = "ichiro_pub_clip_overrides_v1";
+      window.ichiroLoadPubOverrides = function () {
+        try {
+          const raw = JSON.parse(localStorage.getItem(PUB_OVERRIDE_KEY) || "{}");
+          return {
+            hidden: Array.isArray(raw.hidden) ? raw.hidden : [],
+            names: raw.names && typeof raw.names === "object" ? raw.names : {}
+          };
+        } catch (e) {
+          return { hidden: [], names: {} };
+        }
+      };
+      window.ichiroSavePubOverrides = function (ov) {
+        try {
+          localStorage.setItem(PUB_OVERRIDE_KEY, JSON.stringify(ov));
+        } catch (e) {}
+      };
+      window.ichiroIsOwnerUnlocked = function () {
+        try {
+          if (window.isOwnerUnlocked === true || window.ownerUnlocked === true) return true;
+          if (document.body && document.body.classList.contains("owner-unlocked")) return true;
+          if (document.querySelector('[data-owner="true"].unlocked, .owner-unlocked [data-owner-only]')) return true;
+          return false;
+        } catch (e) {
+          return false;
+        }
+      };
+      window.ichiroGetClipName = function (clip) {
+        const ov = window.ichiroLoadPubOverrides();
+        return (clip && clip.id && ov.names[clip.id]) ? ov.names[clip.id] : (clip ? clip.name : "");
+      };
+      window.ichiroIsClipHidden = function (clip) {
+        if (!clip || !clip.id) return false;
+        const ov = window.ichiroLoadPubOverrides();
+        return ov.hidden.indexOf(clip.id) !== -1;
+      };
+      window.ichiroRenameClip = function (clipId, currentName) {
+        if (!window.ichiroIsOwnerUnlocked()) return;
+        const next = window.prompt("New clip title:", currentName || "");
+        if (!next || !next.trim()) return;
+        const ov = window.ichiroLoadPubOverrides();
+        ov.names[clipId] = next.trim();
+        window.ichiroSavePubOverrides(ov);
+        if (typeof window.renderClipsGrid === "function") window.renderClipsGrid();
+        else location.reload();
+      };
+      window.ichiroRemoveClip = function (clipId) {
+        if (!window.ichiroIsOwnerUnlocked()) return;
+        const ov = window.ichiroLoadPubOverrides();
+        if (ov.hidden.indexOf(clipId) === -1) ov.hidden.push(clipId);
+        window.ichiroSavePubOverrides(ov);
+        if (typeof window.renderClipsGrid === "function") window.renderClipsGrid();
+        else location.reload();
+      };
+      window.ichiroResetClips = function () {
+        try { localStorage.removeItem(PUB_OVERRIDE_KEY); } catch (e) {}
+        if (typeof window.renderClipsGrid === "function") window.renderClipsGrid();
+        else location.reload();
+      };
+
       const publicClips = [
 { id: "pub-uncle", name: "Uncle suns - မင်းကိုချစ်တယ်", src: "./videos/uncle-suns.mp4" }
       ];
       const frag = document.createDocumentFragment();
       for (const clip of publicClips) {
+        if (window.ichiroIsClipHidden && window.ichiroIsClipHidden(clip)) continue;
+        const __clipTitle = window.ichiroGetClipName ? window.ichiroGetClipName(clip) : clip.name;
         const card = document.createElement("article");
         card.className = "clip-card";
+        if (window.ichiroIsOwnerUnlocked && window.ichiroIsOwnerUnlocked()) {
+          const __act = document.createElement("div");
+          __act.className = "owner-clip-actions";
+          __act.style.cssText = "display:flex;gap:8px;margin-top:8px;";
+
+          const __edit = document.createElement("button");
+          __edit.type = "button";
+          __edit.textContent = "Edit";
+          __edit.style.cssText = "padding:6px 10px;border-radius:8px;border:1px solid #3b82f6;background:#1d4ed8;color:#fff;cursor:pointer;";
+          __edit.addEventListener("click", function () {
+            window.ichiroRenameClip(clip.id, __clipTitle);
+          });
+
+          const __rem = document.createElement("button");
+          __rem.type = "button";
+          __rem.textContent = "Remove";
+          __rem.style.cssText = "padding:6px 10px;border-radius:8px;border:1px solid #ef4444;background:#991b1b;color:#fff;cursor:pointer;";
+          __rem.addEventListener("click", function () {
+            window.ichiroRemoveClip(clip.id);
+          });
+
+          __act.appendChild(__edit);
+          __act.appendChild(__rem);
+          card.appendChild(__act);
+        }
         const vid = document.createElement("video");
         vid.controls = true;
         vid.playsInline = true;
