@@ -1344,7 +1344,24 @@
       100% { width: 100%; }
     }
   </style>
-</head>
+
+    <!-- GA4_PERSONAL_HUB -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GLJ1RLDSFV"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GLJ1RLDSFV', { anonymize_ip: true });
+      window.ichiroTrackEvent = function (name, params) {
+        try {
+          if (typeof window.gtag === "function") {
+            window.gtag("event", name, params || {});
+          }
+        } catch (e) {}
+      };
+    </script>
+
+  </head>
 <body>
   <!-- 3.5s Animated Intro Overlay -->
   <div class="intro-overlay" id="introOverlay" aria-hidden="true">
