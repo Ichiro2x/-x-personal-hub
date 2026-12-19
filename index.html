@@ -1343,7 +1343,16 @@
       0% { width: 0%; }
       100% { width: 100%; }
     }
-  </style>
+  
+.pinned-section{margin:14px 0 18px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.pinned-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pinned-header h2{margin:0;font-size:1rem}
+.pinned-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.pinned-card{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:inherit;text-align:left;cursor:pointer}
+.pinned-card:hover{border-color:rgba(255,255,255,.38)}
+.pinned-tag{font-size:.72rem;opacity:.75}
+.pinned-title{font-weight:600;font-size:.92rem}
+</style>
 
     <!-- GA4_PERSONAL_HUB -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-GLJ1RLDSFV"></script>
@@ -1403,6 +1412,13 @@
          VIEW 1: PROFILE / X
          ===================================================================== -->
     <section id="view-profile" class="view-panel active" aria-label="Profile and X">
+<section id="pinned-highlights" class="pinned-section" aria-label="Pinned Highlights">
+  <div class="pinned-header">
+    <h2>Pinned Highlights</h2>
+  </div>
+  <div id="pinned-grid" class="pinned-grid"></div>
+</section>
+
       <article class="card profile-hero-card">
         <!-- Zero-label TikTok-style cover banner -->
         <div class="hero-banner" id="heroBanner">
@@ -3529,7 +3545,50 @@
           }
         } catch (err) {}
       }, true);
-    </script>
+    
+(function(){
+  const PINNED_ITEMS = [
+    { tag: "Hub", title: "Video Library", actionType: "view", target: "view-library" },
+    { tag: "Study", title: "Knowledge Hub", actionType: "view", target: "view-knowledge" },
+    { tag: "Contact", title: "Telegram (@Ichiro2x)", actionType: "link", target: "https://t.me/Ichiro2x" }
+  ];
+
+  function openViewById(viewId) {
+    document.querySelectorAll(".view-panel").forEach((el) => el.classList.remove("active"));
+    const target = document.getElementById(viewId);
+    if (target) {
+      target.classList.add("active");
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function renderPinnedHighlights() {
+    const grid = document.getElementById("pinned-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    PINNED_ITEMS.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pinned-card";
+      btn.innerHTML = `<span class="pinned-tag">${item.tag}</span><span class="pinned-title">${item.title}</span>`;
+      btn.addEventListener("click", () => {
+        if (item.actionType === "link") {
+          window.open(item.target, "_blank", "noopener,noreferrer");
+        } else if (item.actionType === "view") {
+          openViewById(item.target);
+        }
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderPinnedHighlights);
+  } else {
+    renderPinnedHighlights();
+  }
+})();
+</script>
 
   </body>
 </html>
