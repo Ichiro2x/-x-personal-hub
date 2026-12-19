@@ -2625,10 +2625,35 @@
         activeClipUrls.clear();
 
         if (!state.clips.length) {
-          previousUrls.forEach((url) => safeRevokeUrl(url));
-          grid.innerHTML = `<p class="muted" style="font-size:0.88rem;">No video clips uploaded yet.</p>`;
-          return;
-        }
+      previousUrls.forEach((url) => safeRevokeUrl(url));
+      const publicClips = [
+        { id: "pub-cover", name: "Cover Showcase", src: "./cover.mp4" }
+      ];
+      const frag = document.createDocumentFragment();
+      for (const clip of publicClips) {
+        const card = document.createElement("article");
+        card.className = "clip-card";
+        const vid = document.createElement("video");
+        vid.controls = true;
+        vid.playsInline = true;
+        vid.preload = "metadata";
+        vid.src = clip.src;
+        vid.addEventListener("play", () => pauseOtherVideos(vid));
+        vid.addEventListener("pause", restoreAmbientCoverIfIdle);
+        vid.addEventListener("ended", restoreAmbientCoverIfIdle);
+        const body = document.createElement("div");
+        body.className = "clip-body";
+        const titleEl = document.createElement("div");
+        titleEl.className = "clip-title";
+        titleEl.textContent = clip.name;
+        body.appendChild(titleEl);
+        card.appendChild(vid);
+        card.appendChild(body);
+        frag.appendChild(card);
+      }
+      grid.replaceChildren(frag);
+      return;
+    }
 
         const frag = document.createDocumentFragment();
         for (const clip of state.clips) {
