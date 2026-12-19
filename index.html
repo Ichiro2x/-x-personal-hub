@@ -2626,13 +2626,71 @@
 
         if (!state.clips.length) {
       previousUrls.forEach((url) => safeRevokeUrl(url));
-      const publicClips = [
+      
+      // OWNER_PUBLIC_CLIP_CONTROLS
+      const PUB_OVERRIDE_KEY = "ichiro_pub_clip_overrides_v1";
+      window.loadPubOverrides = function() {
+        try { return JSON.parse(localStorage.getItem(PUB_OVERRIDE_KEY) || '{"hidden":[],"names":{}}'); }
+        catch (_) { return { hidden: [], names: {} }; }
+      };
+      window.savePubOverrides = function(obj) {
+        localStorage.setItem(PUB_OVERRIDE_KEY, JSON.stringify(obj));
+      };
+      window.isOwnerModeActive = function() {
+        return Boolean(
+          window.isOwnerUnlocked ||
+          window.ownerUnlocked ||
+          document.body.classList.contains("owner-unlocked") ||
+          document.querySelector('[data-owner="true"].unlocked')
+        );
+      };
+      window.ownerRenamePublicClip = function(id, currentName) {
+        if (!window.isOwnerModeActive()) return;
+        const next = prompt("New clip title:", currentName);
+        if (!next || !next.trim()) return;
+        const ov = window.loadPubOverrides();
+        ov.names[id] = next.trim();
+        window.savePubOverrides(ov);
+        location.reload();
+      };
+      window.ownerRemovePublicClip = function(id) {
+        if (!window.isOwnerModeActive()) return;
+        const ov = window.loadPubOverrides();
+        if (!ov.hidden.includes(id)) ov.hidden.push(id);
+        window.savePubOverrides(ov);
+        location.reload();
+      };
+      window.ownerResetPublicClips = function() {
+        localStorage.removeItem(PUB_OVERRIDE_KEY);
+        location.reload();
+      };
+
+      const publicClips =
 { id: "pub-uncle", name: "Uncle suns - မင်းကိုချစ်တယ်", src: "./videos/uncle-suns.mp4" }
       ];
       const frag = document.createDocumentFragment();
-      for (const clip of publicClips) {
+      const __pubOv = window.loadPubOverrides ? window.loadPubOverrides() : { hidden: [], names: {} };
+      for (const rawClip of publicClips) {
+        if (__pubOv.hidden && __pubOv.hidden.includes(rawClip.id)) continue;
+        const clip = { ...rawClip, name: (__pubOv.names && __pubOv.names[rawClip.id]) || rawClip.name };
         const card = document.createElement("article");
         card.className = "clip-card";
+        if (window.isOwnerModeActive && window.isOwnerModeActive()) {
+          const actions = document.createElement("div");
+          actions.style.cssText = "display:flex;gap:8px;margin-top:8px;";
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.textContent = "Edit";
+          editBtn.style.cssText = "padding:6px 10px;border-radius:8px;border:1px solid #3b82f6;background:#1d4ed8;color:#fff;cursor:pointer;";
+          editBtn.onclick = () => window.ownerRenamePublicClip(clip.id, clip.name);
+          const remBtn = document.createElement("button");
+          remBtn.type = "button";
+          remBtn.textContent = "Remove";
+          remBtn.style.cssText = "padding:6px 10px;border-radius:8px;border:1px solid #ef4444;background:#991b1b;color:#fff;cursor:pointer;";
+          remBtn.onclick = () => window.ownerRemovePublicClip(clip.id);
+          actions.append(editBtn, remBtn);
+          card.appendChild(actions);
+        }
         const vid = document.createElement("video");
         vid.controls = true;
         vid.playsInline = true;
