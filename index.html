@@ -1364,6 +1364,18 @@
 .ich-mp-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .ich-mp-btn{padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:inherit;font-size:.78rem;cursor:pointer}
 .ich-mp-btn:hover{background:rgba(255,255,255,.18)}
+
+#ich-viewer-video-box{margin:14px 0 18px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04)}
+#ich-viewer-video-box h3{margin:0 0 8px;font-size:.96rem}
+.ich-vv-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.ich-vv-input{flex:1 1 180px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff;font-size:.86rem}
+.ich-vv-btn{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.12);color:#fff;font-size:.84rem;cursor:pointer}
+.ich-vv-btn:hover{background:rgba(255,255,255,.22)}
+.ich-vv-list{display:grid;gap:10px;margin-top:10px}
+.ich-vv-card{padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.2)}
+.ich-vv-card video{width:100%;border-radius:10px;margin-top:6px;background:#000}
+.ich-vv-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.86rem;font-weight:600}
+.ich-vv-note{font-size:.74rem;opacity:.75;margin-top:6px}
 </style>
 
     <!-- GA4_PERSONAL_HUB -->
@@ -3732,6 +3744,152 @@
       bar.classList.add("is-visible");
     }
   });
+})();
+</script>
+<script>
+(function(){
+  if (window.__ichViewerVideoInit) return;
+  window.__ichViewerVideoInit = 1;
+
+  const STORAGE_KEY = "ich_viewer_videos_v1";
+  const boxHtml = `<div id="ich-viewer-video-box" aria-label="Add Viewer Video">
+  <h3>Add Video (Viewer Preview / Share)</h3>
+  <div class="ich-vv-row">
+    <input id="ich-vv-title" class="ich-vv-input" type="text" placeholder="Video title (e.g. Uncle suns - Cover)">
+    <input id="ich-vv-url" class="ich-vv-input" type="url" placeholder="Direct .mp4 / .webm URL (optional)">
+  </div>
+  <div class="ich-vv-row">
+    <input id="ich-vv-file" class="ich-vv-input" type="file" accept="video/mp4,video/webm,video/*">
+    <button type="button" id="ich-vv-add" class="ich-vv-btn">Add to Library</button>
+    <button type="button" id="ich-vv-copy-json" class="ich-vv-btn">Copy JSON</button>
+  </div>
+  <div id="ich-vv-list" class="ich-vv-list"></div>
+  <div class="ich-vv-note">Local files stay in this browser session; URL items save to localStorage so you can copy JSON for GitHub.</div>
+</div>`;
+
+  const libSec = document.getElementById("view-library");
+  if (!libSec) return;
+
+  const wrap = document.createElement("div");
+  wrap.innerHTML = boxHtml;
+  const box = wrap.firstElementChild;
+  libSec.prepend(box);
+
+  const titleInput = document.getElementById("ich-vv-title");
+  const urlInput = document.getElementById("ich-vv-url");
+  const fileInput = document.getElementById("ich-vv-file");
+  const addBtn = document.getElementById("ich-vv-add");
+  const copyBtn = document.getElementById("ich-vv-copy-json");
+  const listEl = document.getElementById("ich-vv-list");
+
+  let sessionItems = [];
+
+  function loadSaved() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const arr = JSON.parse(raw || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveUrlItems(items) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch (_) {}
+  }
+
+  function renderAll() {
+    const saved = loadSaved();
+    const combined = [...sessionItems, ...saved];
+    listEl.innerHTML = "";
+    combined.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "ich-vv-card";
+      card.dataset.clipTitle = item.title || "Viewer Clip";
+
+      const meta = document.createElement("div");
+      meta.className = "ich-vv-meta";
+      const t = document.createElement("span");
+      t.textContent = `${item.title || "Viewer Clip"} (${item.kind})`;
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "ich-vv-btn";
+      del.textContent = "Remove";
+      del.addEventListener("click", () => {
+        if (item.kind === "local") {
+          sessionItems = sessionItems.filter((x) => x.id !== item.id);
+        } else {
+          const nextSaved = loadSaved().filter((x) => x.id !== item.id);
+          saveUrlItems(nextSaved);
+        }
+        renderAll();
+      });
+      meta.appendChild(t);
+      meta.appendChild(del);
+
+      const vid = document.createElement("video");
+      vid.controls = true;
+      vid.preload = "metadata";
+      vid.src = item.src;
+      vid.dataset.clipTitle = item.title || "Viewer Clip";
+
+      card.appendChild(meta);
+      card.appendChild(vid);
+      listEl.appendChild(card);
+    });
+  }
+
+  addBtn.addEventListener("click", () => {
+    const title = (titleInput.value || "").trim() || "Viewer Clip";
+    const url = (urlInput.value || "").trim();
+    const file = fileInput.files && fileInput.files[0];
+
+    if (file) {
+      const blobUrl = URL.createObjectURL(file);
+      sessionItems.unshift({
+        id: "local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        title: titleInput.value.trim() || file.name,
+        src: blobUrl,
+        kind: "local"
+      });
+      fileInput.value = "";
+      titleInput.value = "";
+      renderAll();
+      return;
+    }
+
+    if (!url) {
+      alert("Video file ရွေးပါ ဒါမှမဟုတ် direct .mp4/.webm URL ထည့်ပါ။");
+      return;
+    }
+
+    const saved = loadSaved();
+    saved.unshift({
+      id: "url_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      title,
+      src: url,
+      kind: "url"
+    });
+    saveUrlItems(saved);
+    urlInput.value = "";
+    titleInput.value = "";
+    renderAll();
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    const payload = JSON.stringify(loadSaved(), null, 2);
+    try {
+      await navigator.clipboard.writeText(payload);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => { copyBtn.textContent = "Copy JSON"; }, 1500);
+    } catch (_) {
+      alert(payload);
+    }
+  });
+
+  renderAll();
 })();
 </script>
 </body>
