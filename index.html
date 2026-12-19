@@ -1355,6 +1355,15 @@
 
 .pinned-card-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ich-copy-link-btn{padding:4px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:inherit;font-size:.72rem;cursor:pointer}
+
+#ich-mini-player{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(18,20,28,.92);backdrop-filter:blur(10px);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#ich-mini-player.is-visible{display:flex}
+.ich-mp-meta{min-width:0;flex:1}
+.ich-mp-label{font-size:.68rem;opacity:.7;text-transform:uppercase;letter-spacing:.04em}
+.ich-mp-title{font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ich-mp-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.ich-mp-btn{padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:inherit;font-size:.78rem;cursor:pointer}
+.ich-mp-btn:hover{background:rgba(255,255,255,.18)}
 </style>
 
     <!-- GA4_PERSONAL_HUB -->
@@ -3625,6 +3634,106 @@
 
   
 <script>(function(){if(window.__ichCopyInit)return;window.__ichCopyInit=1;function addCopy(){document.querySelectorAll("#pinned-grid .pinned-card").forEach(c=>{if(c.dataset.copyEnhanced)return;const t=(c.querySelector(".pinned-title")?.textContent||"").toLowerCase();const h=t.includes("video")?"#view-library":t.includes("knowledge")?"#view-knowledge":"";if(!h)return;c.dataset.copyEnhanced="1";const b=document.createElement("span");b.className="ich-copy-link-btn";b.textContent="Copy Link";b.onclick=async e=>{e.preventDefault();e.stopPropagation();const u=location.origin+location.pathname+h;try{await navigator.clipboard.writeText(u)}catch(_){const ta=document.createElement("textarea");ta.value=u;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}b.textContent="Copied!";setTimeout(()=>b.textContent="Copy Link",1500)};const tag=c.querySelector(".pinned-tag");const row=document.createElement("div");row.className="pinned-card-row";if(tag)row.appendChild(tag);row.appendChild(b);c.prepend(row)})}addCopy();setTimeout(addCopy,300)})();</script>
+
+<div id="ich-mini-player" role="region" aria-label="Mini Player">
+  <div class="ich-mp-meta">
+    <div class="ich-mp-label">Now Playing</div>
+    <div id="ich-mp-title" class="ich-mp-title">Clip</div>
+  </div>
+  <div class="ich-mp-actions">
+    <button type="button" id="ich-mp-toggle" class="ich-mp-btn">Pause</button>
+    <button type="button" id="ich-mp-mute" class="ich-mp-btn">Mute</button>
+    <button type="button" id="ich-mp-close" class="ich-mp-btn" aria-label="Hide Mini Player">✕</button>
+  </div>
+</div>
+<script>
+(function(){
+  if (window.__ichMiniPlayerInit) return;
+  window.__ichMiniPlayerInit = 1;
+
+  const bar = document.getElementById("ich-mini-player");
+  const titleEl = document.getElementById("ich-mp-title");
+  const toggleBtn = document.getElementById("ich-mp-toggle");
+  const muteBtn = document.getElementById("ich-mp-mute");
+  const closeBtn = document.getElementById("ich-mp-close");
+  if (!bar || !titleEl || !toggleBtn || !muteBtn || !closeBtn) return;
+
+  let activeMedia = null;
+  let dismissed = false;
+
+  function detectTitle(media) {
+    if (!media) return "Clip";
+    const card = media.closest("[data-clip-title], .clip-card, .video-card, article, section");
+    const attrTitle = media.dataset.clipTitle || card?.dataset?.clipTitle;
+    if (attrTitle) return attrTitle.trim();
+    const heading = card?.querySelector("h1, h2, h3, h4, .clip-title, .title");
+    if (heading && heading.textContent.trim()) return heading.textContent.trim();
+    const src = media.currentSrc || media.src || "";
+    if (src) {
+      try {
+        const name = decodeURIComponent(src.split("/").pop().split("?")[0]);
+        if (name) return name;
+      } catch (_) {}
+    }
+    return "Clip";
+  }
+
+  function syncButtons() {
+    if (!activeMedia) return;
+    toggleBtn.textContent = activeMedia.paused ? "Play" : "Pause";
+    muteBtn.textContent = activeMedia.muted ? "Unmute" : "Mute";
+  }
+
+  function attachMedia(media) {
+    activeMedia = media;
+    dismissed = false;
+    titleEl.textContent = detectTitle(media);
+    bar.classList.add("is-visible");
+    syncButtons();
+  }
+
+  document.addEventListener("play", (e) => {
+    const media = e.target;
+    if (!(media instanceof HTMLMediaElement)) return;
+    document.querySelectorAll("video, audio").forEach((other) => {
+      if (other !== media && !other.paused) other.pause();
+    });
+    attachMedia(media);
+  }, true);
+
+  document.addEventListener("pause", (e) => {
+    if (e.target === activeMedia) syncButtons();
+  }, true);
+
+  document.addEventListener("volumechange", (e) => {
+    if (e.target === activeMedia) syncButtons();
+  }, true);
+
+  toggleBtn.addEventListener("click", () => {
+    if (!activeMedia) return;
+    if (activeMedia.paused) activeMedia.play().catch(() => {});
+    else activeMedia.pause();
+    syncButtons();
+  });
+
+  muteBtn.addEventListener("click", () => {
+    if (!activeMedia) return;
+    activeMedia.muted = !activeMedia.muted;
+    syncButtons();
+  });
+
+  closeBtn.addEventListener("click", () => {
+    dismissed = true;
+    bar.classList.remove("is-visible");
+  });
+
+  window.addEventListener("hashchange", () => {
+    if (activeMedia && !dismissed && !activeMedia.paused) {
+      bar.classList.add("is-visible");
+    }
+  });
+})();
+</script>
 </body>
 </html>
 
