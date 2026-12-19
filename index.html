@@ -2923,11 +2923,7 @@
             card.innerHTML = `
               <div>
                 <div class="kicker">Month ${m.num} • ${m.mmLunar}</div>
-<div class="clip-card" data-clip-title="Uncle suns - Star Monarlisa">
-  <video controls preload="metadata" data-clip-title="Uncle suns - Star Monarlisa" src="./videos/uncle-suns-monalisa-480p.mp4"></video>
-<div class="clip-title">Uncle suns - Star Monarlisa</div>
-  <div class="clip-title">Uncle suns - Star Monarlisa</div>
-</div>
+
 
                 ${showEn ? `<div class="hub-title-en">${m.en}</div>` : ""}
                 ${showMm ? `<div class="hub-title-mm">${m.mm}</div>` : ""}
@@ -3492,7 +3488,8 @@
           overlay.classList.add("intro-exit");
           setTimeout(() => {
             overlay.classList.add("intro-done");
-          }, 680);
+          },
+  { id: "pub-uncle-monalisa", name: "Uncle suns - Star Monarlisa", src: "./videos/uncle-suns-monalisa-480p.mp4" }, 680);
         };
 
         // Total intro duration is 3.5s (3500ms)
