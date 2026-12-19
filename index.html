@@ -2747,7 +2747,9 @@
 
       const publicClips = [
 { id: "pub-uncle", name: "Uncle suns - မင်းကိုချစ်တယ်", src: "./videos/uncle-suns.mp4" }
-      ];
+      
+    { id: "pub-uncle-monalisa", name: "Uncle suns - Star Monarlisa", src: "./videos/uncle-suns-monalisa-480p.mp4" },
+  ];
       const frag = document.createDocumentFragment();
       for (const clip of publicClips) {
         if (window.ichiroIsClipHidden && window.ichiroIsClipHidden(clip)) continue;
@@ -3489,7 +3491,7 @@
           setTimeout(() => {
             overlay.classList.add("intro-done");
           },
-  { id: "pub-uncle-monalisa", name: "Uncle suns - Star Monarlisa", src: "./videos/uncle-suns-monalisa-480p.mp4" }, 680);
+ 680);
         };
 
         // Total intro duration is 3.5s (3500ms)
