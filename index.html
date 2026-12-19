@@ -3504,6 +3504,33 @@
   document.addEventListener("pointerdown", onFirstTap, { once: true });
 })();
 </script>
-</body>
+
+    <!-- GA4_CLIP_PLAY_TRACKER -->
+    <script>
+      document.addEventListener("play", function (e) {
+        try {
+          var el = e.target;
+          if (!el || el.tagName !== "VIDEO") return;
+          if (el.dataset.gaPlayed === "1") return;
+          el.dataset.gaPlayed = "1";
+
+          var src = el.currentSrc || el.getAttribute("src") || "";
+          var title = el.getAttribute("title") || el.getAttribute("data-title") || "";
+          if (!title && src) {
+            var parts = src.split("/");
+            title = decodeURIComponent(parts[parts.length - 1] || src);
+          }
+
+          if (typeof window.ichiroTrackEvent === "function") {
+            window.ichiroTrackEvent("clip_play", {
+              clip_title: title || "unknown_clip",
+              clip_src: src
+            });
+          }
+        } catch (err) {}
+      }, true);
+    </script>
+
+  </body>
 </html>
 
